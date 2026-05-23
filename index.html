@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<!--
+  FILE: frontend/index.html
+  BMKG AI Command Center — Realtime Disaster Intelligence Dashboard
+  Author  : Aldy Putra Manurung
+  Project : TVI (Teknologi Visualisasi Informasi)
+  Version : 2.0.0
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GeoSense AI - Monitoring Gempa, Tsunami, dan Cuaca BMKG Indonesia" />
+  <title>GeoSense AI — Command Center Bencana Nasional</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Leaflet CSS (Peta Interaktif) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+
+  <!-- Leaflet JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     ANIMATED BACKGROUND — Canvas Particles
+     ══════════════════════════════════════════════ -->
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+<!-- ══════════════════════════════════════════════
+     NOTIFICATION CONTAINER
+     ══════════════════════════════════════════════ -->
+<div id="notif-container" role="region" aria-label="Notifikasi sistem" aria-live="polite"></div>
+
+<!-- ══════════════════════════════════════════════
+     AI ASSISTANT — Floating Button & Panel
+     ══════════════════════════════════════════════ -->
+<button id="ai-toggle-btn" class="ai-toggle-btn" title="Buka AI Assistant BMKG" aria-label="AI Assistant">
+  <i class="fa-solid fa-robot"></i>
+</button>
+
+<div id="ai-panel" class="ai-panel" role="dialog" aria-label="AI Assistant BMKG" aria-modal="true">
+  <div class="ai-panel__header">
+    <div class="ai-orb"><i class="fa-solid fa-brain"></i></div>
+    <div>
+      <div class="ai-panel__name">BMKG AI Assistant</div>
+      <div class="ai-panel__status">Sistem Aktif · Realtime</div>
+    </div>
+    <button id="ai-close-btn" class="ai-close-btn" aria-label="Tutup AI Assistant">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="ai-messages" id="ai-messages" role="log" aria-label="Percakapan AI">
+    <!-- Pesan awal dari AI -->
+    <div class="ai-msg ai-msg--bot">
+      <div class="msg-avatar" aria-hidden="true"><i class="fa-solid fa-satellite-dish"></i></div>
+      <div class="msg-bubble">
+        Selamat datang di <strong>BMKG AI Command Center</strong> 🌏<br><br>
+        Saya siap menganalisis kondisi gempa, cuaca, dan potensi bencana di Indonesia. Silakan tanya apa saja!
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol saran cepat -->
+  <div class="ai-suggestions" id="ai-suggestions">
+    <button class="ai-suggest-btn" data-query="Analisis gempa terbaru Indonesia">🔴 Gempa Terbaru</button>
+    <button class="ai-suggest-btn" data-query="Status tsunami hari ini">🌊 Status Tsunami</button>
+    <button class="ai-suggest-btn" data-query="Cuaca Medan hari ini">🌤 Cuaca Medan</button>
+    <button class="ai-suggest-btn" data-query="Tips keselamatan bencana gempa">🛡 Tips Keselamatan</button>
+  </div>
+
+  <div class="ai-input-area">
+    <textarea
+      id="ai-input"
+      class="ai-input"
+      placeholder="Tanya tentang gempa, cuaca, bencana..."
+      rows="1"
+      aria-label="Pesan ke AI"
+    ></textarea>
+    <button id="ai-send-btn" class="ai-send-btn" aria-label="Kirim pesan">
+      <i class="fa-solid fa-paper-plane"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SIDEBAR MOBILE OVERLAY
+     ══════════════════════════════════════════════ -->
+<div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════════════
+     MAIN APP WRAPPER
+     ══════════════════════════════════════════════ -->
+<div class="app-wrapper">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navigasi Utama">
+    <div class="sidebar__logo">
+      <div class="sidebar__logo-icon" aria-hidden="true">
+        <i class="fa-solid fa-satellite-dish"></i>
+      </div>
+      <div>
+        <div class="sidebar__logo-name">GeoSense AI</div>
+        <div class="sidebar__logo-sub">v2.0 · REALTIME AI</div>
+      </div>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="sidebar__section-label">Monitoring</div>
+
+      <a class="nav-item active" data-page="dashboard" role="menuitem" tabindex="0">
+        <i class="fa-solid fa-chart-network" aria-hidden="true"></i>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" data-page="gempa" role="menuitem" tabindex="0">
+        <i class="fa-solid fa-circle-radiation" aria-hidden="true"></i>
+        <span>Gempa Realtime</span>
+        <span class="nav-badge" id="nav-quake-badge">--</span>
+      </a>
+      <a class="nav-item" data-page="tsunami" role="menuitem" tabindex="0">
+        <i class="fa-solid fa-water" aria-hidden="true"></i>
+        <span>Tsunami Alert</span>
+      </a>
+      <a class="nav-item" data-page="cuaca" role="menuitem" tabindex="0">
+        <i class="fa-solid fa-cloud-sun-rain" aria-hidden="true"></i>
+        <span>Monitoring Cuaca</span>
+      </a>
+
+      <div class="sidebar__section-label">Analytics</div>
+
+      <a class="nav-item" data-page="statistik" role="menuitem" tabindex="0">
+        <i class="fa-solid fa-chart-mixed" aria-hidden="true"></i>
+        <span>Statistik AI</span>
+      </a>
+      <a class="nav-item" data-page="prediksi" role="menuitem" tabindex="0">
+        <i class="fa-solid fa-brain" aria-hidden="true"></i>
+        <span>Prediksi AI</span>
+      </a>
+      <a class="nav-item" data-page="anomali" role="menuitem" tabindex="0">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <span>Deteksi Anomali</span>
+      </a>
+
+      <div class="sidebar__section-label">Sistem</div>
+
+      <a class="nav-item" data-page="ai" role="menuitem" tabindex="0" id="nav-ai-btn">
+        <i class="fa-solid fa-robot" aria-hidden="true"></i>
+        <span>AI Assistant</span>
+      </a>
+      <a class="nav-item" data-page="settings" role="menuitem" tabindex="0">
+        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+        <span>Pengaturan</span>
+      </a>
+    </nav>
+
+    <div class="sidebar__status">
+      <div class="sidebar__status-row">
+        <span class="status-dot status-dot--green" aria-hidden="true"></span>
+        BMKG API: Online
+      </div>
+      <div class="sidebar__status-row">
+        <span class="status-dot status-dot--green" aria-hidden="true"></span>
+        AI Engine: Aktif
+      </div>
+      <div class="sidebar__status-row">
+        <span class="status-dot status-dot--amber" aria-hidden="true"></span>
+        Refresh: <span id="sidebar-refresh-countdown">30</span>s
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── TOPBAR ── -->
+  <header class="topbar" role="banner">
+    <button class="hamburger" id="hamburger-btn" aria-label="Buka/Tutup Menu" aria-expanded="false">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <div class="topbar__search" role="search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input
+        type="search"
+        id="global-search"
+        placeholder="Cari lokasi, gempa, kota Sumatra Utara..."
+        autocomplete="off"
+        aria-label="Pencarian global"
+      />
+    </div>
+
+    <div class="topbar__right">
+      <div class="topbar__clock" id="realtime-clock" aria-live="polite" aria-label="Waktu saat ini">
+        --:--:-- WIB
+      </div>
+      <div class="topbar__server-status" aria-label="Status server">
+        <span class="topbar__server-dot" aria-hidden="true"></span>
+        SERVER ONLINE
+      </div>
+      <button class="icon-btn" id="notif-btn" aria-label="Notifikasi" title="Notifikasi">
+        <i class="fa-solid fa-bell" aria-hidden="true"></i>
+        <span class="icon-btn__notif-dot" aria-hidden="true"></span>
+      </button>
+      <div class="user-avatar" title="Aldy Putra Manurung" role="img" aria-label="User: Aldy">AL</div>
+    </div>
+  </header>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main-content" id="main-content" role="main">
+
+    <!-- ════════════════════════════════════════
+         PAGE: DASHBOARD (Halaman Utama)
+         ════════════════════════════════════════ -->
+    <section class="page-section active" id="page-dashboard" aria-label="Dashboard Utama">
+
+      <!-- 4 Metric Cards -->
+      <div class="stats-grid">
+        <!-- Gempa Hari Ini -->
+        <div class="card stat-card stat-card--blue">
+          <div class="stat-card__glow"></div>
+          <div class="stat-card__icon"><i class="fa-solid fa-circle-radiation"></i></div>
+          <div class="stat-card__label">Gempa Hari Ini</div>
+          <div class="stat-card__value" id="stat-gempa-count">
+            <span class="skeleton" style="width:60px;height:36px;display:inline-block"></span>
+          </div>
+          <div class="stat-card__trend stat-card__trend--up" id="stat-gempa-trend">
+            <i class="fa-solid fa-rotate-right fa-spin"></i> Memuat...
+          </div>
+        </div>
+
+        <!-- Magnitudo Tertinggi -->
+        <div class="card stat-card stat-card--cyan">
+          <div class="stat-card__glow"></div>
+          <div class="stat-card__icon"><i class="fa-solid fa-gauge-high"></i></div>
+          <div class="stat-card__label">Magnitudo Tertinggi</div>
+          <div class="stat-card__value" id="stat-mag-max">
+            <span class="skeleton" style="width:60px;height:36px;display:inline-block"></span>
+          </div>
+          <div class="stat-card__trend" id="stat-mag-loc">
+            <i class="fa-solid fa-location-dot"></i> Memuat...
+          </div>
+        </div>
+
+        <!-- Potensi Tsunami -->
+        <div class="card stat-card stat-card--red">
+          <div class="stat-card__glow"></div>
+          <div class="stat-card__icon"><i class="fa-solid fa-water"></i></div>
+          <div class="stat-card__label">Potensi Tsunami</div>
+          <div class="stat-card__value" id="stat-tsunami-count">
+            <span class="skeleton" style="width:40px;height:36px;display:inline-block"></span>
+          </div>
+          <div class="stat-card__trend" id="stat-tsunami-status">
+            <i class="fa-solid fa-shield-check"></i> Memuat...
+          </div>
+        </div>
+
+        <!-- Suhu Rata-rata Sumut -->
+        <div class="card stat-card stat-card--green">
+          <div class="stat-card__glow"></div>
+          <div class="stat-card__icon"><i class="fa-solid fa-temperature-half"></i></div>
+          <div class="stat-card__label">Suhu Rata-rata Sumut</div>
+          <div class="stat-card__value" id="stat-avg-temp">
+            <span class="skeleton" style="width:60px;height:36px;display:inline-block"></span>
+          </div>
+          <div class="stat-card__trend stat-card__trend--up" id="stat-temp-cities">
+            <i class="fa-solid fa-cloud-sun"></i> Memuat...
+          </div>
+        </div>
+      </div>
+
+      <!-- Peta + Daftar Gempa -->
+      <div class="grid-map-list">
+        <!-- Peta Interaktif -->
+        <div class="card">
+          <div class="card__header">
+            <div class="section-title">
+              <i class="fa-solid fa-map-location-dot"></i>
+              Peta Gempa Realtime Indonesia
+            </div>
+            <div class="section-badge section-badge--live" id="map-live-badge">● LIVE</div>
+          </div>
+          <div id="map-dashboard" class="map-container" aria-label="Peta gempa Indonesia"></div>
+          <div class="map-legend">
+            <span>Magnitudo:</span>
+            <div class="map-legend__item"><div class="map-legend__dot" style="background:#10B981"></div> &lt;3.0</div>
+            <div class="map-legend__item"><div class="map-legend__dot" style="background:#F59E0B"></div> 3–4.5</div>
+            <div class="map-legend__item"><div class="map-legend__dot" style="background:#EF4444"></div> 4.5–5.5</div>
+            <div class="map-legend__item"><div class="map-legend__dot" style="background:#ff0000;box-shadow:0 0 6px #ff0000"></div> &gt;5.5</div>
+          </div>
+        </div>
+
+        <!-- Daftar Gempa -->
+        <div class="card">
+          <div class="card__header">
+            <div class="section-title">
+              <i class="fa-solid fa-list-ul"></i> Gempa Terkini
+            </div>
+            <button class="refresh-btn" id="refresh-quakes-btn" aria-label="Refresh data gempa">
+              <i class="fa-solid fa-rotate"></i> Refresh
+            </button>
+          </div>
+          <div class="quake-list" id="quake-list-dashboard" aria-label="Daftar gempa terkini" role="list">
+            <!-- Skeleton loading -->
+            <div class="quake-item">
+              <div class="skeleton" style="width:46px;height:46px;border-radius:10px"></div>
+              <div style="flex:1">
+                <div class="skeleton" style="height:14px;margin-bottom:8px"></div>
+                <div class="skeleton" style="height:11px;width:70%"></div>
+              </div>
+            </div>
+            <div class="quake-item">
+              <div class="skeleton" style="width:46px;height:46px;border-radius:10px"></div>
+              <div style="flex:1">
+                <div class="skeleton" style="height:14px;margin-bottom:8px"></div>
+                <div class="skeleton" style="height:11px;width:60%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tsunami Alert + Line Chart -->
+      <div class="grid-2col">
+        <!-- Panel Tsunami -->
+        <div class="card">
+          <div class="card__header">
+            <div class="section-title">
+              <i class="fa-solid fa-water"></i> Status Peringatan Tsunami
+            </div>
+          </div>
+          <div id="tsunami-panel-dashboard" style="padding:18px">
+            <div class="skeleton" style="height:90px;margin-bottom:12px;border-radius:12px"></div>
+          </div>
+        </div>
+
+        <!-- Line Chart Aktivitas 7 Hari -->
+        <div class="card">
+          <div class="card__header">
+            <div class="section-title">
+              <i class="fa-solid fa-chart-line"></i> Aktivitas Gempa 7 Hari
+            </div>
+          </div>
+          <div style="padding:16px 20px 20px">
+            <div class="chart-container chart-container--200">
+              <canvas id="chart-weekly-quakes" aria-label="Grafik gempa 7 hari terakhir"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════════════════════════
+         PAGE: GEMPA REALTIME
+         ════════════════════════════════════════ -->
+    <section class="page-section" id="page-gempa" aria-label="Monitoring Gempa Realtime">
+      <div class="section-header">
+        <div class="section-title" style="font-size:19px">
+          <i class="fa-solid fa-circle-radiation"></i> Monitoring Gempa Realtime
+        </div>
+        <div class="section-badge section-badge--live">● AUTO REFRESH 30s</div>
+      </div>
+
+      <!-- Peta Gempa Besar -->
+      <div class="card" style="margin-bottom:20px">
+        <div class="card__header">
+          <div class="section-title"><i class="fa-solid fa-map"></i> Peta Interaktif Gempa Indonesia</div>
+          <div class="section-badge section-badge--live">● LIVE</div>
+        </div>
+        <div id="map-gempa" class="map-container map-container--large"></div>
+        <div class="map-legend">
+          <span>Magnitudo:</span>
+          <div class="map-legend__item"><div class="map-legend__dot" style="background:#10B981"></div> &lt;3.0</div>
+          <div class="map-legend__item"><div class="map-legend__dot" style="background:#F59E0B"></div> 3.0–4.4</div>
+          <div class="map-legend__item"><div class="map-legend__dot" style="background:#EF4444"></div> 4.5–5.4</div>
+          <div class="map-legend__item"><div class="map-legend__dot" style="background:#ff0000;box-shadow:0 0 8px #ff0000"></div> ≥5.5</div>
+          <div class="map-legend__item" style="margin-left:auto">
+            <i class="fa-solid fa-circle-dot" style="color:#EF4444;animation:blink 1.5s infinite"></i> Terbaru
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Semua Gempa -->
+      <div class="card">
+        <div class="card__header">
+          <div class="section-title"><i class="fa-solid fa-table-list"></i> Semua Data Gempa Terbaru</div>
+          <button class="refresh-btn" id="refresh-all-quakes-btn">
+            <i class="fa-solid fa-rotate"></i> Refresh Data
+          </button>
+        </div>
+        <div class="quake-list quake-list--full" id="quake-list-full" role="list" aria-label="Semua data gempa"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         PAGE: TSUNAMI ALERT
+         ════════════════════════════════════════ -->
+    <section class="page-section" id="page-tsunami" aria-label="Sistem Peringatan Tsunami">
+      <div class="section-header">
+        <div class="section-title" style="font-size:19px">
+          <i class="fa-solid fa-water"></i> Sistem Peringatan Tsunami
+        </div>
+        <div class="section-badge">BMKG OFFICIAL</div>
+      </div>
+
+      <div class="grid-2col" style="margin-bottom:20px">
+        <!-- Status Saat Ini -->
+        <div class="card">
+          <div class="card__header">
+            <div class="section-title"><i class="fa-solid fa-triangle-exclamation"></i> Status Peringatan Saat Ini</div>
+          </div>
+          <div id="tsunami-panel-full" style="padding:18px"></div>
+        </div>
+
+        <!-- Chart Riwayat 30 Hari -->
+        <div class="card">
+          <div class="card__header">
+            <div class="section-title"><i class="fa-solid fa-chart-bar"></i> Riwayat Potensi Tsunami 30 Hari</div>
+          </div>
+          <div style="padding:16px 20px 20px">
+            <div class="chart-container chart-container--200">
+              <canvas id="chart-tsunami-history" aria-label="Riwayat potensi tsunami 30 hari"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panduan Evakuasi -->
+      <div class="card">
+        <div class="card__header">
+          <div class="section-title"><i class="fa-solid fa-book-open"></i> Panduan Evakuasi & Prosedur Keselamatan</div>
+        </div>
+        <div class="evacuation-guide">
+          <div class="evac-card evac-card--red">
+            <div class="evac-card__icon">🚨</div>
+            <div class="evac-card__title">Siaga MERAH — Bahaya</div>
+            <div class="evac-card__body">Segera evakuasi ke dataran tinggi min. 30m di atas permukaan laut. Jauhi pantai min. 500m. Ikuti arahan BPBD. Jangan menunggu melihat gelombang.</div>
+          </div>
+          <div class="evac-card evac-card--amber">
+            <div class="evac-card__icon">⚠️</div>
+            <div class="evac-card__title">Siaga KUNING — Waspada</div>
+            <div class="evac-card__body">Potensi gelombang terdeteksi. Persiapkan tas siaga bencana. Pantau info BMKG secara berkala. Hindari aktivitas di pantai.</div>
+          </div>
+          <div class="evac-card evac-card--green">
+            <div class="evac-card__icon">✅</div>
+            <div class="evac-card__title">Kondisi NORMAL — Aman</div>
+            <div class="evac-card__body">Tidak ada potensi tsunami terdeteksi. Aktivitas pesisir aman dilakukan dengan tetap memperhatikan prosedur keselamatan standar.</div>
+          </div>
+          <div class="evac-card evac-card--blue">
+            <div class="evac-card__icon">📞</div>
+            <div class="evac-card__title">Kontak Darurat 24 Jam</div>
+            <div class="evac-card__body">
+              📡 BMKG Call Center: <strong>021-6546315</strong><br>
+              🆘 BNPB Emergency: <strong>117</strong><br>
+              🚁 Basarnas: <strong>115</strong><br>
+              🚒 Pemadam / SAR: <strong>197</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         PAGE: MONITORING CUACA SUMATERA UTARA
+         ════════════════════════════════════════ -->
+    <section class="page-section" id="page-cuaca" aria-label="Monitoring Cuaca Sumatera Utara">
+      <div class="section-header">
+        <div class="section-title" style="font-size:19px">
+          <i class="fa-solid fa-cloud-sun-rain"></i> Monitoring Cuaca Sumatera Utara
+        </div>
+        <span class="section-badge">33 KAB/KOTA</span>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <div class="section-title"><i class="fa-solid fa-magnifying-glass"></i> Cari Kabupaten / Kota</div>
+          <span class="section-badge" id="weather-count-badge">33 Wilayah</span>
+        </div>
+        <div class="weather-search-bar">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="weather-search-input"
+            placeholder="Cari kabupaten atau kota di Sumatera Utara..."
+            autocomplete="off"
+            aria-label="Cari wilayah cuaca"
+          />
+        </div>
+        <div class="weather-grid" id="weather-grid" role="list" aria-label="Data cuaca 33 wilayah"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         PAGE: STATISTIK AI
+         ════════════════════════════════════════ -->
+    <section class="page-section" id="page-statistik" aria-label="Statistik dan Visualisasi">
+      <div class="section-header">
+        <div class="section-title" style="font-size:19px">
+          <i class="fa-solid fa-chart-mixed"></i> Statistik & Visualisasi AI
+        </div>
+        <div class="section-badge">ANALYTICS ENGINE</div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card__header"><div class="section-title"><i class="fa-solid fa-chart-bar"></i> Distribusi Magnitudo</div></div>
+          <div style="padding:16px 20px 20px">
+            <div class="chart-container chart-container--240">
+              <canvas id="chart-magnitude-dist" aria-label="Distribusi magnitudo gempa"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header"><div class="section-title"><i class="fa-solid fa-chart-pie"></i> Sebaran per Wilayah</div></div>
+          <div style="padding:16px 20px 20px">
+            <div class="chart-container chart-container--240">
+              <canvas id="chart-region-dist" aria-label="Sebaran gempa per wilayah"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card__header"><div class="section-title"><i class="fa-solid fa-chart-line"></i> Tren Aktivitas 30 Hari</div></div>
+          <div style="padding:16px 20px 20px">
+            <div class="chart-container chart-container--200">
+              <canvas id="chart-30day-trend" aria-label="Tren aktivitas gempa 30 hari"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header"><div class="section-title"><i class="fa-solid fa-thermometer-half"></i> Suhu vs Kelembapan Sumut</div></div>
+          <div style="padding:16px 20px 20px">
+            <div class="chart-container chart-container--200">
+              <canvas id="chart-weather-comparison" aria-label="Perbandingan suhu dan kelembapan Sumut"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heatmap 24 Jam -->
+      <div class="card" style="margin-bottom:20px">
+        <div class="card__header">
+          <div class="section-title"><i class="fa-solid fa-table-cells"></i> Heatmap Aktivitas Gempa 24 Jam Terakhir</div>
+          <span class="section-badge">24H × 7 HARI</span>
+        </div>
+        <div class="heatmap-labels">
+          <span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span>
+          <span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span><span>23:59</span>
+        </div>
+        <div class="heatmap-grid" id="heatmap-grid" role="img" aria-label="Heatmap aktivitas gempa 24 jam"></div>
+        <div class="heatmap-legend">
+          <span>Intensitas rendah</span>
+          <div class="heatmap-legend__colors">
+            <div class="heatmap-legend__swatch" style="background:rgba(37,99,235,0.2)"></div>
+            <div class="heatmap-legend__swatch" style="background:rgba(56,189,248,0.35)"></div>
+            <div class="heatmap-legend__swatch" style="background:rgba(245,158,11,0.45)"></div>
+            <div class="heatmap-legend__swatch" style="background:rgba(239,68,68,0.55)"></div>
+            <div class="heatmap-legend__swatch" style="background:rgba(239,68,68,0.85)"></div>
+          </div>
+          <span>Intensitas tinggi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         PAGE: PREDIKSI AI
+         ════════════════════════════════════════ -->
+    <section class="page-section" id="page-prediksi" aria-label="Prediksi AI">
+      <div class="section-header">
+        <div class="section-title" style="font-size:19px"><i class="fa-solid fa-brain"></i> Prediksi & Forecasting AI</div>
+        <div class="section-badge">ML ENGINE</div>
+      </div>
+
+      <div class="grid-2col" style="margin-bottom:20px">
+        <div class="card">
+          <div class="card__header"><div class="section-title"><i class="fa-solid fa-chart-line"></i> Forecasting Aktivitas Gempa (ARIMA)</div></div>
+          <div style="padding:16px 20px 20px">
+            <div class="chart-container chart-container--240">
+              <canvas id="chart-arima-forecast" aria-label="Prediksi ARIMA aktivitas gempa"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header"><div class="section-title"><i class="fa-solid fa-chart-area"></i> Prediksi Cuaca 7 Hari (Moving Average)</div></div>
+          <div style="padding:16px 20px 20px">
+            <div class="chart-container chart-container--240">
+              <canvas id="chart-weather-forecast" aria-label="Prediksi cuaca 7 hari ke depan"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hasil Prediksi AI Cards -->
+      <div class="card">
+        <div class="card__header"><div class="section-title"><i class="fa-solid fa-robot"></i> Hasil Analisis AI Model</div></div>
+        <div id="ai-prediction-results" style="padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         PAGE: DETEKSI ANOMALI
+         ════════════════════════════════════════ -->
+    <section class="page-section" id="page-anomali" aria-label="Deteksi Anomali">
+      <div class="section-header">
+        <div class="section-title" style="font-size:19px"><i class="fa-solid fa-triangle-exclamation"></i> Deteksi Anomali Gempa</div>
+        <div class="section-badge">ISOLATION FOREST · DBSCAN · Z-SCORE</div>
+      </div>
+
+      <div class="grid-2col" style="margin-bottom:20px">
+        <div class="card">
+          <div class="card__header"><div class="section-title"><i class="fa-solid fa-scatter-chart"></i> Scatter Plot Anomali</div></div>
+          <div style="padding:16px 20px 20px">
+            <div class="chart-container chart-container--280">
+              <canvas id="chart-anomaly-scatter" aria-label="Scatter plot deteksi anomali"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header"><div class="section-title"><i class="fa-solid fa-wave-square"></i> Z-Score Magnitudo</div></div>
+          <div style="padding:16px 20px 20px">
+            <div class="chart-container chart-container--280">
+              <canvas id="chart-zscore" aria-label="Z-score magnitudo gempa"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anomali Terdeteksi -->
+      <div class="card">
+        <div class="card__header"><div class="section-title"><i class="fa-solid fa-list-check"></i> Daftar Anomali Terdeteksi</div></div>
+        <div id="anomaly-list" style="padding:16px 20px 20px;display:grid;gap:10px"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         PAGE: PENGATURAN
+         ════════════════════════════════════════ -->
+    <section class="page-section" id="page-settings" aria-label="Pengaturan Dashboard">
+      <div class="section-header">
+        <div class="section-title" style="font-size:19px"><i class="fa-solid fa-sliders"></i> Pengaturan Dashboard</div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card__header"><div class="section-title"><i class="fa-solid fa-gear"></i> Preferensi Sistem</div></div>
+        <div class="settings-group">
+          <div class="settings-item">
+            <div>
+              <div class="settings-item__label">Auto Refresh Data</div>
+              <div class="settings-item__sub">Perbarui data otomatis setiap 30 detik dari BMKG</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-auto-refresh" checked />
+              <div class="toggle-track"></div><div class="toggle-thumb"></div>
+            </label>
+          </div>
+          <div class="settings-item">
+            <div>
+              <div class="settings-item__label">Notifikasi Suara Gempa Besar (≥5.0)</div>
+              <div class="settings-item__sub">Bunyi peringatan saat terdeteksi gempa magnitudo ≥ 5.0</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-sound" checked />
+              <div class="toggle-track"></div><div class="toggle-thumb"></div>
+            </label>
+          </div>
+          <div class="settings-item">
+            <div>
+              <div class="settings-item__label">Popup Notifikasi Realtime</div>
+              <div class="settings-item__sub">Tampilkan notifikasi popup untuk setiap gempa baru</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-popup" checked />
+              <div class="toggle-track"></div><div class="toggle-thumb"></div>
+            </label>
+          </div>
+          <div class="settings-item">
+            <div>
+              <div class="settings-item__label">Animasi Partikel Background</div>
+              <div class="settings-item__sub">Efek partikel pada latar belakang (nonaktifkan untuk hemat baterai)</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-particles" checked />
+              <div class="toggle-track"></div><div class="toggle-thumb"></div>
+            </label>
+          </div>
+          <div class="settings-item">
+            <div>
+              <div class="settings-item__label">AI Prediction Engine</div>
+              <div class="settings-item__sub">Aktifkan model AI lokal untuk prediksi dan deteksi anomali</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-ai-engine" checked />
+              <div class="toggle-track"></div><div class="toggle-thumb"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__header"><div class="section-title"><i class="fa-solid fa-info-circle"></i> Informasi Sumber Data</div></div>
+        <div class="settings-info-box">
+          <div style="font-size:13px;font-weight:600;color:var(--cyan);margin-bottom:12px">📡 API BMKG Resmi</div>
+          🌐 Gempa Realtime: <a href="https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json" target="_blank">data.bmkg.go.id/autogempa.json</a><br>
+          🌐 Gempa Dirasakan: <a href="https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json" target="_blank">data.bmkg.go.id/gempadirasakan.json</a><br>
+          🌐 Prakiraan Cuaca: <a href="https://api.bmkg.go.id/publik/prakiraan-cuaca" target="_blank">api.bmkg.go.id/publik/prakiraan-cuaca</a><br><br>
+          <div style="font-size:12px;color:var(--text-dim);line-height:1.75;margin-top:8px;padding:12px;background:rgba(37,99,235,0.06);border-radius:10px;border:1px solid rgba(37,99,235,0.15)">
+            ⚠️ <strong>Catatan CORS:</strong> Browser membatasi akses langsung ke API BMKG. Dashboard ini menggunakan proxy CORS (allorigins.win) untuk development. Untuk production, deploy backend Express.js sebagai proxy server sendiri agar lebih andal dan cepat. Lihat <code>backend/server.js</code> untuk implementasinya.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /main-content -->
+</div><!-- /app-wrapper -->
+
+<!-- Script Utama -->
+<script src="script.js"></script>
+</body>
+</html>

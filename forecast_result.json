@@ -1,0 +1,708 @@
+{
+  "method": "3-Month Moving Average",
+  "window": 3,
+  "historical_months": 76,
+  "forecast_periods": [
+    {
+      "period": "2026-05",
+      "pred_count": 12.6,
+      "pred_avg_mag": 4.14
+    },
+    {
+      "period": "2026-06",
+      "pred_count": 13.8,
+      "pred_avg_mag": 4.08
+    },
+    {
+      "period": "2026-07",
+      "pred_count": 12.5,
+      "pred_avg_mag": 3.97
+    }
+  ],
+  "monthly_data": [
+    {
+      "date_str": "2020-01",
+      "count": 14,
+      "avg_mag": 4.042857142857143,
+      "max_mag": 6.1,
+      "avg_risk": 22.214285714285715,
+      "ma3_count": 14.0,
+      "ma3_avg_mag": 4.043
+    },
+    {
+      "date_str": "2020-02",
+      "count": 12,
+      "avg_mag": 3.35,
+      "max_mag": 4.7,
+      "avg_risk": 17.083333333333332,
+      "ma3_count": 13.0,
+      "ma3_avg_mag": 3.696
+    },
+    {
+      "date_str": "2020-03",
+      "count": 6,
+      "avg_mag": 5.683333333333334,
+      "max_mag": 8.2,
+      "avg_risk": 38.0,
+      "ma3_count": 10.67,
+      "ma3_avg_mag": 4.359
+    },
+    {
+      "date_str": "2020-04",
+      "count": 11,
+      "avg_mag": 3.1727272727272724,
+      "max_mag": 5.2,
+      "avg_risk": 20.90909090909091,
+      "ma3_count": 9.67,
+      "ma3_avg_mag": 4.069
+    },
+    {
+      "date_str": "2020-05",
+      "count": 10,
+      "avg_mag": 3.04,
+      "max_mag": 6.2,
+      "avg_risk": 18.4,
+      "ma3_count": 9.0,
+      "ma3_avg_mag": 3.965
+    },
+    {
+      "date_str": "2020-06",
+      "count": 12,
+      "avg_mag": 3.8833333333333333,
+      "max_mag": 4.8,
+      "avg_risk": 20.25,
+      "ma3_count": 11.0,
+      "ma3_avg_mag": 3.365
+    },
+    {
+      "date_str": "2020-07",
+      "count": 11,
+      "avg_mag": 4.127272727272727,
+      "max_mag": 5.6,
+      "avg_risk": 20.90909090909091,
+      "ma3_count": 11.0,
+      "ma3_avg_mag": 3.684
+    },
+    {
+      "date_str": "2020-08",
+      "count": 19,
+      "avg_mag": 3.9473684210526314,
+      "max_mag": 8.0,
+      "avg_risk": 28.526315789473685,
+      "ma3_count": 14.0,
+      "ma3_avg_mag": 3.986
+    },
+    {
+      "date_str": "2020-09",
+      "count": 12,
+      "avg_mag": 4.041666666666667,
+      "max_mag": 6.6,
+      "avg_risk": 25.5,
+      "ma3_count": 14.0,
+      "ma3_avg_mag": 4.039
+    },
+    {
+      "date_str": "2020-10",
+      "count": 14,
+      "avg_mag": 4.1571428571428575,
+      "max_mag": 6.9,
+      "avg_risk": 20.5,
+      "ma3_count": 15.0,
+      "ma3_avg_mag": 4.049
+    },
+    {
+      "date_str": "2020-11",
+      "count": 15,
+      "avg_mag": 3.433333333333333,
+      "max_mag": 6.9,
+      "avg_risk": 18.133333333333333,
+      "ma3_count": 13.67,
+      "ma3_avg_mag": 3.877
+    },
+    {
+      "date_str": "2020-12",
+      "count": 10,
+      "avg_mag": 3.94,
+      "max_mag": 5.8,
+      "avg_risk": 17.6,
+      "ma3_count": 13.0,
+      "ma3_avg_mag": 3.843
+    },
+    {
+      "date_str": "2021-01",
+      "count": 13,
+      "avg_mag": 4.469230769230769,
+      "max_mag": 6.0,
+      "avg_risk": 24.307692307692307,
+      "ma3_count": 12.67,
+      "ma3_avg_mag": 3.948
+    },
+    {
+      "date_str": "2021-02",
+      "count": 18,
+      "avg_mag": 4.077777777777778,
+      "max_mag": 8.1,
+      "avg_risk": 25.166666666666668,
+      "ma3_count": 13.67,
+      "ma3_avg_mag": 4.162
+    },
+    {
+      "date_str": "2021-03",
+      "count": 16,
+      "avg_mag": 3.9625,
+      "max_mag": 6.1,
+      "avg_risk": 25.0625,
+      "ma3_count": 15.67,
+      "ma3_avg_mag": 4.17
+    },
+    {
+      "date_str": "2021-04",
+      "count": 11,
+      "avg_mag": 4.1454545454545455,
+      "max_mag": 5.5,
+      "avg_risk": 22.727272727272727,
+      "ma3_count": 15.0,
+      "ma3_avg_mag": 4.062
+    },
+    {
+      "date_str": "2021-05",
+      "count": 7,
+      "avg_mag": 4.8428571428571425,
+      "max_mag": 7.7,
+      "avg_risk": 44.57142857142857,
+      "ma3_count": 11.33,
+      "ma3_avg_mag": 4.317
+    },
+    {
+      "date_str": "2021-06",
+      "count": 11,
+      "avg_mag": 3.6181818181818177,
+      "max_mag": 5.6,
+      "avg_risk": 19.363636363636363,
+      "ma3_count": 9.67,
+      "ma3_avg_mag": 4.202
+    },
+    {
+      "date_str": "2021-07",
+      "count": 14,
+      "avg_mag": 3.892857142857143,
+      "max_mag": 6.5,
+      "avg_risk": 26.142857142857142,
+      "ma3_count": 10.67,
+      "ma3_avg_mag": 4.118
+    },
+    {
+      "date_str": "2021-08",
+      "count": 14,
+      "avg_mag": 4.371428571428572,
+      "max_mag": 7.3,
+      "avg_risk": 33.785714285714285,
+      "ma3_count": 13.0,
+      "ma3_avg_mag": 3.961
+    },
+    {
+      "date_str": "2021-09",
+      "count": 14,
+      "avg_mag": 4.3,
+      "max_mag": 6.8,
+      "avg_risk": 32.642857142857146,
+      "ma3_count": 14.0,
+      "ma3_avg_mag": 4.188
+    },
+    {
+      "date_str": "2021-10",
+      "count": 8,
+      "avg_mag": 4.0,
+      "max_mag": 5.9,
+      "avg_risk": 29.375,
+      "ma3_count": 12.0,
+      "ma3_avg_mag": 4.224
+    },
+    {
+      "date_str": "2021-11",
+      "count": 14,
+      "avg_mag": 3.728571428571428,
+      "max_mag": 5.1,
+      "avg_risk": 21.142857142857142,
+      "ma3_count": 12.0,
+      "ma3_avg_mag": 4.01
+    },
+    {
+      "date_str": "2021-12",
+      "count": 17,
+      "avg_mag": 4.423529411764706,
+      "max_mag": 7.8,
+      "avg_risk": 29.647058823529413,
+      "ma3_count": 13.0,
+      "ma3_avg_mag": 4.051
+    },
+    {
+      "date_str": "2022-01",
+      "count": 15,
+      "avg_mag": 3.86,
+      "max_mag": 6.2,
+      "avg_risk": 22.933333333333334,
+      "ma3_count": 15.33,
+      "ma3_avg_mag": 4.004
+    },
+    {
+      "date_str": "2022-02",
+      "count": 13,
+      "avg_mag": 3.6692307692307695,
+      "max_mag": 6.0,
+      "avg_risk": 23.46153846153846,
+      "ma3_count": 15.0,
+      "ma3_avg_mag": 3.984
+    },
+    {
+      "date_str": "2022-03",
+      "count": 10,
+      "avg_mag": 3.87,
+      "max_mag": 5.3,
+      "avg_risk": 22.7,
+      "ma3_count": 12.67,
+      "ma3_avg_mag": 3.8
+    },
+    {
+      "date_str": "2022-04",
+      "count": 8,
+      "avg_mag": 3.5625,
+      "max_mag": 4.8,
+      "avg_risk": 18.375,
+      "ma3_count": 10.33,
+      "ma3_avg_mag": 3.701
+    },
+    {
+      "date_str": "2022-05",
+      "count": 11,
+      "avg_mag": 3.972727272727273,
+      "max_mag": 6.7,
+      "avg_risk": 27.545454545454547,
+      "ma3_count": 9.67,
+      "ma3_avg_mag": 3.802
+    },
+    {
+      "date_str": "2022-06",
+      "count": 13,
+      "avg_mag": 3.9538461538461536,
+      "max_mag": 6.7,
+      "avg_risk": 25.384615384615383,
+      "ma3_count": 10.67,
+      "ma3_avg_mag": 3.83
+    },
+    {
+      "date_str": "2022-07",
+      "count": 15,
+      "avg_mag": 3.74,
+      "max_mag": 6.2,
+      "avg_risk": 19.2,
+      "ma3_count": 13.0,
+      "ma3_avg_mag": 3.889
+    },
+    {
+      "date_str": "2022-08",
+      "count": 16,
+      "avg_mag": 3.74375,
+      "max_mag": 6.9,
+      "avg_risk": 17.4375,
+      "ma3_count": 14.67,
+      "ma3_avg_mag": 3.813
+    },
+    {
+      "date_str": "2022-09",
+      "count": 10,
+      "avg_mag": 3.8299999999999996,
+      "max_mag": 5.6,
+      "avg_risk": 24.7,
+      "ma3_count": 13.67,
+      "ma3_avg_mag": 3.771
+    },
+    {
+      "date_str": "2022-10",
+      "count": 15,
+      "avg_mag": 3.68,
+      "max_mag": 6.2,
+      "avg_risk": 25.2,
+      "ma3_count": 13.67,
+      "ma3_avg_mag": 3.751
+    },
+    {
+      "date_str": "2022-11",
+      "count": 11,
+      "avg_mag": 3.7636363636363637,
+      "max_mag": 5.5,
+      "avg_risk": 20.545454545454547,
+      "ma3_count": 12.0,
+      "ma3_avg_mag": 3.758
+    },
+    {
+      "date_str": "2022-12",
+      "count": 8,
+      "avg_mag": 4.075,
+      "max_mag": 5.8,
+      "avg_risk": 29.0,
+      "ma3_count": 11.33,
+      "ma3_avg_mag": 3.84
+    },
+    {
+      "date_str": "2023-01",
+      "count": 14,
+      "avg_mag": 3.9285714285714284,
+      "max_mag": 7.1,
+      "avg_risk": 23.071428571428573,
+      "ma3_count": 11.0,
+      "ma3_avg_mag": 3.922
+    },
+    {
+      "date_str": "2023-02",
+      "count": 10,
+      "avg_mag": 4.01,
+      "max_mag": 6.4,
+      "avg_risk": 23.1,
+      "ma3_count": 10.67,
+      "ma3_avg_mag": 4.005
+    },
+    {
+      "date_str": "2023-03",
+      "count": 20,
+      "avg_mag": 4.095000000000001,
+      "max_mag": 7.4,
+      "avg_risk": 29.6,
+      "ma3_count": 14.67,
+      "ma3_avg_mag": 4.011
+    },
+    {
+      "date_str": "2023-04",
+      "count": 12,
+      "avg_mag": 3.216666666666667,
+      "max_mag": 5.2,
+      "avg_risk": 15.666666666666666,
+      "ma3_count": 14.0,
+      "ma3_avg_mag": 3.774
+    },
+    {
+      "date_str": "2023-05",
+      "count": 17,
+      "avg_mag": 3.6999999999999997,
+      "max_mag": 5.8,
+      "avg_risk": 20.88235294117647,
+      "ma3_count": 16.33,
+      "ma3_avg_mag": 3.671
+    },
+    {
+      "date_str": "2023-06",
+      "count": 13,
+      "avg_mag": 3.9384615384615387,
+      "max_mag": 7.0,
+      "avg_risk": 28.46153846153846,
+      "ma3_count": 14.0,
+      "ma3_avg_mag": 3.618
+    },
+    {
+      "date_str": "2023-07",
+      "count": 17,
+      "avg_mag": 3.7941176470588234,
+      "max_mag": 6.4,
+      "avg_risk": 24.58823529411765,
+      "ma3_count": 15.67,
+      "ma3_avg_mag": 3.811
+    },
+    {
+      "date_str": "2023-08",
+      "count": 12,
+      "avg_mag": 3.85,
+      "max_mag": 5.6,
+      "avg_risk": 26.166666666666668,
+      "ma3_count": 14.0,
+      "ma3_avg_mag": 3.861
+    },
+    {
+      "date_str": "2023-09",
+      "count": 8,
+      "avg_mag": 3.7,
+      "max_mag": 5.6,
+      "avg_risk": 25.125,
+      "ma3_count": 12.33,
+      "ma3_avg_mag": 3.781
+    },
+    {
+      "date_str": "2023-10",
+      "count": 13,
+      "avg_mag": 3.6076923076923078,
+      "max_mag": 5.7,
+      "avg_risk": 23.53846153846154,
+      "ma3_count": 11.0,
+      "ma3_avg_mag": 3.719
+    },
+    {
+      "date_str": "2023-11",
+      "count": 10,
+      "avg_mag": 4.42,
+      "max_mag": 7.8,
+      "avg_risk": 26.5,
+      "ma3_count": 10.33,
+      "ma3_avg_mag": 3.909
+    },
+    {
+      "date_str": "2023-12",
+      "count": 13,
+      "avg_mag": 3.423076923076923,
+      "max_mag": 4.8,
+      "avg_risk": 18.076923076923077,
+      "ma3_count": 12.0,
+      "ma3_avg_mag": 3.817
+    },
+    {
+      "date_str": "2024-01",
+      "count": 15,
+      "avg_mag": 4.426666666666667,
+      "max_mag": 6.5,
+      "avg_risk": 27.666666666666668,
+      "ma3_count": 12.67,
+      "ma3_avg_mag": 4.09
+    },
+    {
+      "date_str": "2024-02",
+      "count": 11,
+      "avg_mag": 3.909090909090909,
+      "max_mag": 5.4,
+      "avg_risk": 18.727272727272727,
+      "ma3_count": 13.0,
+      "ma3_avg_mag": 3.92
+    },
+    {
+      "date_str": "2024-03",
+      "count": 21,
+      "avg_mag": 3.542857142857143,
+      "max_mag": 4.6,
+      "avg_risk": 20.761904761904763,
+      "ma3_count": 15.67,
+      "ma3_avg_mag": 3.96
+    },
+    {
+      "date_str": "2024-04",
+      "count": 12,
+      "avg_mag": 3.6166666666666667,
+      "max_mag": 5.8,
+      "avg_risk": 24.666666666666668,
+      "ma3_count": 14.67,
+      "ma3_avg_mag": 3.69
+    },
+    {
+      "date_str": "2024-05",
+      "count": 11,
+      "avg_mag": 3.1,
+      "max_mag": 4.8,
+      "avg_risk": 22.727272727272727,
+      "ma3_count": 14.67,
+      "ma3_avg_mag": 3.42
+    },
+    {
+      "date_str": "2024-06",
+      "count": 18,
+      "avg_mag": 3.922222222222222,
+      "max_mag": 6.6,
+      "avg_risk": 22.333333333333332,
+      "ma3_count": 13.67,
+      "ma3_avg_mag": 3.546
+    },
+    {
+      "date_str": "2024-07",
+      "count": 11,
+      "avg_mag": 4.090909090909091,
+      "max_mag": 7.4,
+      "avg_risk": 29.454545454545453,
+      "ma3_count": 13.33,
+      "ma3_avg_mag": 3.704
+    },
+    {
+      "date_str": "2024-08",
+      "count": 20,
+      "avg_mag": 3.79,
+      "max_mag": 6.0,
+      "avg_risk": 26.35,
+      "ma3_count": 16.33,
+      "ma3_avg_mag": 3.934
+    },
+    {
+      "date_str": "2024-09",
+      "count": 12,
+      "avg_mag": 3.5500000000000003,
+      "max_mag": 4.8,
+      "avg_risk": 25.0,
+      "ma3_count": 14.33,
+      "ma3_avg_mag": 3.81
+    },
+    {
+      "date_str": "2024-10",
+      "count": 11,
+      "avg_mag": 3.936363636363636,
+      "max_mag": 4.8,
+      "avg_risk": 27.363636363636363,
+      "ma3_count": 14.33,
+      "ma3_avg_mag": 3.759
+    },
+    {
+      "date_str": "2024-11",
+      "count": 6,
+      "avg_mag": 3.3166666666666664,
+      "max_mag": 4.8,
+      "avg_risk": 22.5,
+      "ma3_count": 9.67,
+      "ma3_avg_mag": 3.601
+    },
+    {
+      "date_str": "2024-12",
+      "count": 18,
+      "avg_mag": 3.922222222222222,
+      "max_mag": 6.6,
+      "avg_risk": 22.61111111111111,
+      "ma3_count": 11.67,
+      "ma3_avg_mag": 3.725
+    },
+    {
+      "date_str": "2025-01",
+      "count": 13,
+      "avg_mag": 4.161538461538462,
+      "max_mag": 5.5,
+      "avg_risk": 21.53846153846154,
+      "ma3_count": 12.33,
+      "ma3_avg_mag": 3.8
+    },
+    {
+      "date_str": "2025-02",
+      "count": 13,
+      "avg_mag": 3.2615384615384615,
+      "max_mag": 5.4,
+      "avg_risk": 15.153846153846153,
+      "ma3_count": 14.67,
+      "ma3_avg_mag": 3.782
+    },
+    {
+      "date_str": "2025-03",
+      "count": 8,
+      "avg_mag": 4.05,
+      "max_mag": 6.3,
+      "avg_risk": 27.875,
+      "ma3_count": 11.33,
+      "ma3_avg_mag": 3.824
+    },
+    {
+      "date_str": "2025-04",
+      "count": 17,
+      "avg_mag": 3.7058823529411766,
+      "max_mag": 6.1,
+      "avg_risk": 23.529411764705884,
+      "ma3_count": 12.67,
+      "ma3_avg_mag": 3.672
+    },
+    {
+      "date_str": "2025-05",
+      "count": 12,
+      "avg_mag": 3.8000000000000003,
+      "max_mag": 7.1,
+      "avg_risk": 26.75,
+      "ma3_count": 12.33,
+      "ma3_avg_mag": 3.852
+    },
+    {
+      "date_str": "2025-06",
+      "count": 13,
+      "avg_mag": 4.269230769230769,
+      "max_mag": 5.7,
+      "avg_risk": 28.0,
+      "ma3_count": 14.0,
+      "ma3_avg_mag": 3.925
+    },
+    {
+      "date_str": "2025-07",
+      "count": 22,
+      "avg_mag": 3.9,
+      "max_mag": 6.3,
+      "avg_risk": 25.59090909090909,
+      "ma3_count": 15.67,
+      "ma3_avg_mag": 3.99
+    },
+    {
+      "date_str": "2025-08",
+      "count": 8,
+      "avg_mag": 3.675,
+      "max_mag": 5.6,
+      "avg_risk": 26.5,
+      "ma3_count": 14.33,
+      "ma3_avg_mag": 3.948
+    },
+    {
+      "date_str": "2025-09",
+      "count": 12,
+      "avg_mag": 4.008333333333334,
+      "max_mag": 7.6,
+      "avg_risk": 26.333333333333332,
+      "ma3_count": 14.0,
+      "ma3_avg_mag": 3.861
+    },
+    {
+      "date_str": "2025-10",
+      "count": 10,
+      "avg_mag": 3.9299999999999997,
+      "max_mag": 5.5,
+      "avg_risk": 20.0,
+      "ma3_count": 10.0,
+      "ma3_avg_mag": 3.871
+    },
+    {
+      "date_str": "2025-11",
+      "count": 19,
+      "avg_mag": 3.6526315789473687,
+      "max_mag": 5.5,
+      "avg_risk": 20.894736842105264,
+      "ma3_count": 13.67,
+      "ma3_avg_mag": 3.864
+    },
+    {
+      "date_str": "2025-12",
+      "count": 21,
+      "avg_mag": 3.804761904761905,
+      "max_mag": 7.6,
+      "avg_risk": 32.04761904761905,
+      "ma3_count": 16.67,
+      "ma3_avg_mag": 3.796
+    },
+    {
+      "date_str": "2026-01",
+      "count": 20,
+      "avg_mag": 4.16,
+      "max_mag": 6.9,
+      "avg_risk": 29.15,
+      "ma3_count": 20.0,
+      "ma3_avg_mag": 3.872
+    },
+    {
+      "date_str": "2026-02",
+      "count": 12,
+      "avg_mag": 3.775,
+      "max_mag": 5.6,
+      "avg_risk": 23.583333333333332,
+      "ma3_count": 17.67,
+      "ma3_avg_mag": 3.913
+    },
+    {
+      "date_str": "2026-03",
+      "count": 15,
+      "avg_mag": 4.013333333333334,
+      "max_mag": 8.1,
+      "avg_risk": 28.866666666666667,
+      "ma3_count": 15.67,
+      "ma3_avg_mag": 3.983
+    },
+    {
+      "date_str": "2026-04",
+      "count": 12,
+      "avg_mag": 4.125,
+      "max_mag": 6.7,
+      "avg_risk": 24.75,
+      "ma3_count": 13.0,
+      "ma3_avg_mag": 3.971
+    }
+  ]
+}

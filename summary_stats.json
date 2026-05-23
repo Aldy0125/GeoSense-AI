@@ -1,0 +1,52 @@
+{
+  "total_records": 1000,
+  "date_range": {
+    "start": "2020-01-01",
+    "end": "2026-04-27"
+  },
+  "magnitude": {
+    "min": 2.0,
+    "max": 8.2,
+    "mean": 3.88,
+    "std": 1.248
+  },
+  "depth_km": {
+    "min": 5.1,
+    "max": 648.5,
+    "mean": 146.49,
+    "std": 161.45
+  },
+  "anomaly_count": 50,
+  "cluster_distribution": {
+    "Shallow Moderate-Risk Cluster": 482,
+    "Deep Low-Risk Cluster": 280,
+    "High-Magnitude Alert Cluster": 142,
+    "Distant Offshore Cluster": 96
+  },
+  "risk_distribution": {
+    "Low": 594,
+    "Moderate": 371,
+    "High": 23,
+    "Critical": 12
+  },
+  "tsunami_alerts": 12,
+  "zones": {
+    "Barat Aceh": 142,
+    "Nias - Simeulue": 125,
+    "Padang - Mentawai": 123,
+    "Samudra Hindia Barat": 108,
+    "Tapanuli Selatan": 96,
+    "Selat Sunda": 96,
+    "Kepulauan Batu": 86,
+    "Karo - Sinabung": 84,
+    "Mandailing Natal": 80,
+    "Labuhan Batu": 60
+  },
+  "magnitude_class": {
+    "Minor": 547,
+    "Light": 287,
+    "Moderate": 101,
+    "Strong": 46,
+    "Major": 19
+  }
+}

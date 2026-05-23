@@ -1,0 +1,38 @@
+const sumutRegions = [
+  { city: "Medan", representativeArea: "Bandar Selamat", adm4: "12.71.14.1006", latitude: 3.5952, longitude: 98.6722 },
+  { city: "Binjai", representativeArea: "Pekan Binjai", adm4: "12.75.02.1007", latitude: 3.6001, longitude: 98.4854 },
+  { city: "Pematangsiantar", representativeArea: "Baru", adm4: "12.72.03.1003", latitude: 2.9595, longitude: 99.0687 },
+  { city: "Sibolga", representativeArea: "Pasar Baru", adm4: "12.73.02.1002", latitude: 1.7427, longitude: 98.7792 },
+  { city: "Padangsidimpuan", representativeArea: "Bincar", adm4: "12.77.01.1014", latitude: 1.3795, longitude: 99.2715 },
+  { city: "Gunungsitoli", representativeArea: "Pasar Gunungsitoli", adm4: "12.78.01.1030", latitude: 1.2886, longitude: 97.6143 },
+  { city: "Tanjungbalai", representativeArea: "Pantai Burung", adm4: "12.74.03.1005", latitude: 2.9667, longitude: 99.8 },
+  { city: "Tebing Tinggi", representativeArea: "Tebing Tinggi Lama", adm4: "12.76.01.1001", latitude: 3.3274, longitude: 99.1623 },
+
+  { city: "Asahan", representativeArea: "Kisaran Kota", adm4: "12.09.19.1006", latitude: 2.9833, longitude: 99.6167 },
+  { city: "Batu Bara", representativeArea: "Lima Puluh", adm4: "12.19.04.1001", latitude: 3.1685, longitude: 99.5332 },
+  { city: "Dairi", representativeArea: "Sidikalang", adm4: "12.11.01.1010", latitude: 2.7415, longitude: 98.3123 },
+  { city: "Deli Serdang", representativeArea: "Lubuk Pakam Pekan", adm4: "12.07.28.1013", latitude: 3.5572, longitude: 98.8891 },
+  { city: "Humbang Hasundutan", representativeArea: "Pasar Dolok Sanggul", adm4: "12.16.03.2001", latitude: 2.2652, longitude: 98.9384 },
+  { city: "Karo", representativeArea: "Samura", adm4: "12.06.01.2004", latitude: 3.1, longitude: 98.4833 },
+  { city: "Labuhanbatu", representativeArea: "Rantauprapat", adm4: "12.10.01.1004", latitude: 2.1, longitude: 99.8333 },
+  { city: "Labuhanbatu Selatan", representativeArea: "Kotapinang", adm4: "12.22.01.1001", latitude: 1.8796, longitude: 100.098 },
+  { city: "Labuhanbatu Utara", representativeArea: "Aek Kota Batu", adm4: "12.23.01.2009", latitude: 2.6083, longitude: 99.7361 },
+  { city: "Langkat", representativeArea: "Stabat", adm4: "12.05.01.1001", latitude: 3.7361, longitude: 98.4503 },
+  { city: "Mandailing Natal", representativeArea: "Kayu Jati", adm4: "12.13.13.2004", latitude: 0.8567, longitude: 99.5617 },
+  { city: "Nias", representativeArea: "Ladea Orahua", adm4: "12.04.06.2051", latitude: 1.0333, longitude: 97.7667 },
+  { city: "Nias Barat", representativeArea: "Lahomi", adm4: "12.25.01.2001", latitude: 1.0503, longitude: 97.4483 },
+  { city: "Nias Selatan", representativeArea: "Pasar Teluk Dalam", adm4: "12.14.01.2005", latitude: 0.5639, longitude: 97.8042 },
+  { city: "Nias Utara", representativeArea: "Lolofaoso", adm4: "12.24.01.2009", latitude: 1.3167, longitude: 97.6167 },
+  { city: "Padang Lawas", representativeArea: "Pasar Sibuhuan", adm4: "12.21.07.1001", latitude: 1.3765, longitude: 99.273 },
+  { city: "Padang Lawas Utara", representativeArea: "Pasar Gunung Tua", adm4: "12.20.04.1001", latitude: 1.4609, longitude: 99.6732 },
+  { city: "Pakpak Bharat", representativeArea: "Salak I", adm4: "12.15.03.2001", latitude: 2.5667, longitude: 98.3 },
+  { city: "Samosir", representativeArea: "Pangururan", adm4: "12.17.01.2005", latitude: 2.635, longitude: 98.7158 },
+  { city: "Serdang Bedagai", representativeArea: "Sinah Kasih", adm4: "12.18.04.2026", latitude: 3.3889, longitude: 99.0833 },
+  { city: "Simalungun", representativeArea: "Sondi Raya", adm4: "12.08.06.2003", latitude: 2.95, longitude: 99.05 },
+  { city: "Tapanuli Selatan", representativeArea: "Pasar Sipirok", adm4: "12.03.04.1001", latitude: 1.6333, longitude: 99.2667 },
+  { city: "Tapanuli Tengah", representativeArea: "Pinangsori", adm4: "12.01.04.1001", latitude: 1.6833, longitude: 98.7833 },
+  { city: "Tapanuli Utara", representativeArea: "Hutatoruan IV", adm4: "12.02.01.2018", latitude: 2.0125, longitude: 98.9666 },
+  { city: "Toba", representativeArea: "Balige I", adm4: "12.12.01.1034", latitude: 2.3333, longitude: 99.0667 }
+];
+
+module.exports = sumutRegions;

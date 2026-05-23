@@ -1,0 +1,111 @@
+{
+  "method": "K-Means Clustering",
+  "feature_columns": [
+    "magnitude",
+    "depth_km",
+    "risk_score",
+    "distance_from_medan_km"
+  ],
+  "best_k_by_silhouette": 4,
+  "selected_k": 4,
+  "selection_reason": "K=4 produced the highest silhouette score in the evaluated range and gives interpretable dashboard categories.",
+  "silhouette_score": 0.3484,
+  "best_silhouette_score": 0.3484,
+  "inertia": 1664.29,
+  "elbow_data": {
+    "k_values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "inertias": [
+      2853.27,
+      2198.57,
+      1664.29,
+      1431.86,
+      1241.55,
+      1128.55
+    ],
+    "silhouette_scores": [
+      0.3082,
+      0.3059,
+      0.3484,
+      0.2998,
+      0.3042,
+      0.3036
+    ]
+  },
+  "cluster_summary": [
+    {
+      "cluster": 0,
+      "avg_mag": 3.847,
+      "min_mag": 2.1,
+      "max_mag": 6.7,
+      "avg_depth": 179.688,
+      "min_depth": 11.6,
+      "max_depth": 639.0,
+      "avg_risk": 20.938,
+      "min_risk": 6,
+      "max_risk": 42,
+      "avg_distance": 1313.07,
+      "count": 96,
+      "dominant_zone": "Selat Sunda",
+      "tsunami_alerts": 0,
+      "zone_label": "Distant Offshore Cluster"
+    },
+    {
+      "cluster": 1,
+      "avg_mag": 3.449,
+      "min_mag": 2.0,
+      "max_mag": 5.2,
+      "avg_depth": 50.481,
+      "min_depth": 5.1,
+      "max_depth": 200.6,
+      "avg_risk": 26.674,
+      "min_risk": 13,
+      "max_risk": 40,
+      "avg_distance": 386.068,
+      "count": 482,
+      "dominant_zone": "Nias - Simeulue",
+      "tsunami_alerts": 0,
+      "zone_label": "Shallow Moderate-Risk Cluster"
+    },
+    {
+      "cluster": 2,
+      "avg_mag": 3.608,
+      "min_mag": 2.0,
+      "max_mag": 6.2,
+      "avg_depth": 334.657,
+      "min_depth": 150.5,
+      "max_depth": 648.5,
+      "avg_risk": 9.507,
+      "min_risk": 6,
+      "max_risk": 35,
+      "avg_distance": 379.649,
+      "count": 280,
+      "dominant_zone": "Barat Aceh",
+      "tsunami_alerts": 0,
+      "zone_label": "Deep Low-Risk Cluster"
+    },
+    {
+      "cluster": 3,
+      "avg_mag": 5.901,
+      "min_mag": 4.6,
+      "max_mag": 8.2,
+      "avg_depth": 78.935,
+      "min_depth": 5.6,
+      "max_depth": 573.2,
+      "avg_risk": 47.93,
+      "min_risk": 23,
+      "max_risk": 100,
+      "avg_distance": 385.058,
+      "count": 142,
+      "dominant_zone": "Barat Aceh",
+      "tsunami_alerts": 12,
+      "zone_label": "High-Magnitude Alert Cluster"
+    }
+  ]
+}
