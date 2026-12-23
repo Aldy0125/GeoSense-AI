@@ -1,8 +1,8 @@
 # GeoSense AI
 
-**AI-Based Interactive Dashboard for Earthquake, Tsunami, and Weather Monitoring in Indonesia**
+**Dasbor pemantauan gempa bumi, potensi tsunami, dan cuaca di Indonesia**
 
-GeoSense AI adalah sistem dashboard interaktif berbasis web yang mengintegrasikan data gempa bumi, status potensi tsunami, dan prakiraan cuaca dari BMKG. Sistem ini juga dilengkapi modul AI/ML untuk analisis dataset historis sintetis, meliputi clustering, anomaly detection, dan forecasting aktivitas gempa.
+GeoSense AI adalah dasbor interaktif berbasis web yang mengintegrasikan data gempa bumi, status potensi tsunami, dan prakiraan cuaca dari BMKG. Sistem ini juga dilengkapi modul AI/ML untuk analisis data historis sintetis, yaitu pengelompokan, deteksi anomali, dan perkiraan aktivitas gempa.
 
 > Catatan penting: sistem ini dibuat untuk kebutuhan akademik dan visualisasi data. GeoSense AI bukan sistem peringatan dini resmi. Informasi kebencanaan resmi tetap mengacu pada BMKG dan lembaga pemerintah terkait.
 
@@ -53,7 +53,7 @@ Sistem ini memiliki dua sumber data utama:
 
 ## Fitur Utama
 
-### 1. Dashboard Monitoring Gempa
+### 1. Dasbor pemantauan gempa
 
 - Menampilkan data gempa terbaru dari BMKG.
 - Menampilkan daftar 15 gempa terkini.
@@ -68,7 +68,7 @@ Sistem ini memiliki dua sumber data utama:
 - Status ditampilkan dalam bentuk indikator aman atau waspada.
 - Riwayat potensi tsunami divisualisasikan dalam dashboard.
 
-### 3. Monitoring Cuaca Sumatera Utara
+### 3. Pemantauan cuaca Sumatera Utara
 
 - Menampilkan prakiraan cuaca untuk 33 kabupaten/kota di Sumatera Utara.
 - Menampilkan suhu, kelembapan, kecepatan angin, kondisi cuaca, dan waktu prakiraan.
@@ -133,7 +133,7 @@ HTML | CSS | JavaScript | Leaflet.js | Chart.js
 
 ## Teknologi yang Digunakan
 
-### Frontend
+### Antarmuka pengguna
 
 | Teknologi | Fungsi |
 |---|---|
@@ -145,7 +145,7 @@ HTML | CSS | JavaScript | Leaflet.js | Chart.js
 | Font Awesome | Ikon antarmuka |
 | Google Fonts | Tipografi dashboard |
 
-### Backend
+### Layanan sisi server
 
 | Teknologi | Fungsi |
 |---|---|
@@ -266,7 +266,7 @@ Feature engineering pada data bersih mencakup:
 
 ### Hasil AI/ML
 
-#### K-Means Clustering
+#### Pengelompokan dengan K-Means
 
 | Parameter | Nilai |
 |---|---|
@@ -284,7 +284,7 @@ Distribusi cluster:
 | High-Magnitude Alert Cluster | 142 |
 | Distant Offshore Cluster | 96 |
 
-#### Anomaly Detection
+#### Deteksi anomali
 
 | Parameter | Nilai |
 |---|---|
@@ -294,7 +294,7 @@ Distribusi cluster:
 | Total anomali | 50 kejadian |
 | Persentase anomali | 5.0% |
 
-#### Forecasting
+#### Peramalan
 
 | Parameter | Nilai |
 |---|---|
@@ -330,7 +330,7 @@ cd backend
 npm install
 ```
 
-### Instalasi Library Python, Opsional
+### Pemasangan pustaka Python (opsional)
 
 ```bash
 pip install pandas numpy scikit-learn scipy
@@ -387,7 +387,7 @@ frontend/index.html
 
 Pastikan backend tetap aktif agar data API dapat dimuat.
 
-### 3. Jalankan Ulang AI Training, Opsional
+### 3. Ulangi pelatihan model (opsional)
 
 Dari root folder proyek:
 
@@ -507,16 +507,16 @@ Dataset AI/ML pada folder `dataset/` merupakan dataset sintetis realistis untuk 
 
 ---
 
-## GitHub Upload Notes
+## Catatan sebelum mengunggah ke GitHub
 
-Sebelum push ke GitHub, pastikan file berikut tidak ikut ter-upload:
+Kecualikan berkas dan folder berikut saat mengunggah proyek.
 
 - `node_modules/`
 - `.env`
 - file sementara Word seperti `~$nama_file.docx`
 - file ZIP revisi lama
 
-Contoh perintah upload:
+Contoh perintah untuk repositori baru
 
 ```bash
 git init
@@ -527,7 +527,7 @@ git remote add origin https://github.com/USERNAME/NAMA_REPO.git
 git push -u origin main
 ```
 
-Ganti `Aldy0125` dan `GeoSense-AI` sesuai akun GitHub dan nama repository.
+Ganti `USERNAME` dan `NAMA_REPO` dengan nama akun GitHub dan repositori tujuan.
 
 ---
 
