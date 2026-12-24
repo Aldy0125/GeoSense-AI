@@ -39,15 +39,15 @@ GeoSense AI adalah dasbor interaktif berbasis web yang mengintegrasikan data gem
 
 ## Tentang Proyek
 
-GeoSense AI dikembangkan sebagai proyek akhir mata kuliah **Teknik Visualisasi Interaktif**. Proyek ini bertujuan untuk membangun dashboard interaktif yang tidak hanya menampilkan data mentah, tetapi juga mengolah data melalui tahapan preprocessing, AI/ML processing, backend/API, dan visualisasi interaktif.
+GeoSense AI dikembangkan sebagai proyek akhir mata kuliah **Teknik Visualisasi Interaktif**. Proyek ini bertujuan untuk membangun dasbor interaktif yang tidak hanya menampilkan data mentah, tetapi juga mengolah data melalui tahapan pembersihan, analisis dengan model, penyajian melalui API, dan visualisasi.
 
 Sistem ini memiliki dua sumber data utama:
 
-1. **Data real-time dari API BMKG**  
+1. **Data terkini dari API BMKG**  
    Digunakan untuk menampilkan gempa terbaru, gempa terkini, gempa dirasakan, potensi tsunami, dan prakiraan cuaca Sumatera Utara.
 
 2. **Dataset sintetis realistis**  
-   Digunakan untuk pipeline AI/ML offline, seperti clustering, anomaly detection, dan forecasting. Dataset ini dibuat menyerupai karakteristik data gempa agar model dapat diuji dan divisualisasikan secara stabil.
+   Digunakan untuk analisis lokal, seperti pengelompokan, deteksi anomali, dan peramalan. Dataset ini dibuat menyerupai karakteristik data gempa agar model dapat diuji dan divisualisasikan secara stabil.
 
 ---
 
@@ -66,7 +66,7 @@ Sistem ini memiliki dua sumber data utama:
 
 - Menampilkan status potensi tsunami berdasarkan parameter gempa aktif.
 - Status ditampilkan dalam bentuk indikator aman atau waspada.
-- Riwayat potensi tsunami divisualisasikan dalam dashboard.
+- Riwayat potensi tsunami divisualisasikan dalam dasbor.
 
 ### 3. Pemantauan cuaca Sumatera Utara
 
@@ -85,9 +85,9 @@ Sistem ini memiliki dua sumber data utama:
 
 ### 5. Modul AI/ML
 
-- **K-Means Clustering** untuk mengelompokkan karakteristik gempa.
+- **Pengelompokan K-Means** untuk mengelompokkan karakteristik gempa.
 - **Isolation Forest dan Z-Score** untuk mendeteksi anomali gempa.
-- **3-Month Moving Average** untuk forecasting tren aktivitas gempa.
+- **Rata-rata bergerak tiga bulan** untuk memperkirakan tren aktivitas gempa.
 - **Risk Score** untuk mendukung interpretasi risiko kejadian gempa.
 
 ---
@@ -95,7 +95,7 @@ Sistem ini memiliki dua sumber data utama:
 ## Arsitektur Sistem
 
 ```text
-Data Source
+Sumber data
 │
 ├── BMKG API
 │   ├── Gempa terbaru
@@ -103,29 +103,29 @@ Data Source
 │   ├── Gempa dirasakan
 │   └── Prakiraan cuaca Sumatera Utara
 │
-└── Synthetic Earthquake Dataset
+└── Data gempa sintetis
     ├── raw_data.csv
     └── clean_data.csv
 
         ↓
 
-Backend API
+Layanan API
 Node.js + Express.js
 
         ↓
 
-AI/ML Processing Module
+Modul pengolahan AI
 Python + Scikit-learn
 K-Means | Isolation Forest | Z-Score | Moving Average
 
         ↓
 
-REST API Endpoint
+Rute REST API
 /data | /summary | /prediction | /anomaly | /clustering | /visualization
 
         ↓
 
-Frontend Dashboard
+Dasbor pengguna
 HTML | CSS | JavaScript | Leaflet.js | Chart.js
 ```
 
@@ -137,22 +137,22 @@ HTML | CSS | JavaScript | Leaflet.js | Chart.js
 
 | Teknologi | Fungsi |
 |---|---|
-| HTML5 | Struktur halaman dashboard |
+| HTML5 | Struktur halaman dasbor |
 | CSS3 | Styling, layout, animasi, dan responsivitas |
-| JavaScript | Logika interaktif dashboard dan fetch API |
+| JavaScript | Logika interaktif dasbor dan fetch API |
 | Leaflet.js | Visualisasi peta gempa |
 | Chart.js | Grafik dan visualisasi data |
 | Font Awesome | Ikon antarmuka |
-| Google Fonts | Tipografi dashboard |
+| Google Fonts | Tipografi dasbor |
 
 ### Layanan sisi server
 
 | Teknologi | Fungsi |
 |---|---|
-| Node.js | Runtime backend |
+| Node.js | Lingkungan untuk menjalankan layanan |
 | Express.js | REST API server |
 | Axios | Request data ke API BMKG |
-| CORS | Mengizinkan akses frontend ke backend |
+| CORS | Mengizinkan akses antarmuka ke layanan |
 | Nodemon | Auto-restart saat development |
 
 ### AI/ML
@@ -223,8 +223,8 @@ Dataset AI/ML terdiri dari dua file utama:
 
 | File | Keterangan |
 |---|---|
-| `dataset/raw_data.csv` | Dataset mentah berisi missing value dan karakteristik realistis |
-| `dataset/clean_data.csv` | Dataset hasil preprocessing dan feature engineering |
+| `dataset/raw_data.csv` | Dataset mentah berisi nilai kosong dan karakteristik realistis |
+| `dataset/clean_data.csv` | Dataset hasil pembersihan dan pembentukan variabel |
 
 Ringkasan dataset:
 
@@ -270,7 +270,7 @@ Feature engineering pada data bersih mencakup:
 
 | Parameter | Nilai |
 |---|---|
-| Metode | K-Means Clustering |
+| Metode | Pengelompokan K-Means |
 | Fitur | `magnitude`, `depth_km`, `risk_score`, `distance_from_medan_km` |
 | Jumlah cluster | 4 |
 | Silhouette Score | 0.3484 |
@@ -298,7 +298,7 @@ Distribusi cluster:
 
 | Parameter | Nilai |
 |---|---|
-| Metode | 3-Month Moving Average |
+| Metode | Rata-rata bergerak tiga bulan |
 | Jumlah data bulanan historis | 76 bulan |
 | Periode prediksi | Mei 2026 – Juli 2026 |
 
@@ -323,7 +323,7 @@ Pastikan perangkat sudah memiliki:
 - Python 3.x, opsional untuk menjalankan ulang training AI/ML
 - Browser modern seperti Chrome, Edge, atau Firefox
 
-### Instalasi Backend
+### Pemasangan layanan sisi server
 
 ```bash
 cd backend
@@ -340,14 +340,14 @@ pip install pandas numpy scikit-learn scipy
 
 ## Cara Menjalankan
 
-### 1. Jalankan Backend
+### 1. Jalankan layanan sisi server
 
 ```bash
 cd backend
 npm start
 ```
 
-Backend akan berjalan pada:
+Layanan dapat diakses di alamat berikut.
 
 ```text
 http://localhost:5000
@@ -360,7 +360,7 @@ cd backend
 npm run dev
 ```
 
-### 2. Jalankan Frontend
+### 2. Jalankan antarmuka
 
 Ada dua cara yang bisa digunakan.
 
@@ -371,7 +371,7 @@ Ada dua cara yang bisa digunakan.
 3. Klik kanan file `index.html`.
 4. Pilih **Open with Live Server**.
 
-Frontend biasanya berjalan di:
+Alamat bawaan antarmuka
 
 ```text
 http://127.0.0.1:5500/frontend/index.html
@@ -487,7 +487,7 @@ Dataset AI/ML pada folder `dataset/` merupakan dataset sintetis realistis untuk 
 |---|---|
 | `dataset/` | Data mentah dan data hasil preprocessing |
 | `backend/` | Source code backend dan API |
-| `frontend/` | Source code dashboard interaktif |
+| `frontend/` | Source code dasbor interaktif |
 | `ai_model/` | Script training dan output AI/ML |
 | `paper/` | Paper akademik proyek TVI dalam format DOCX dan PDF |
 | `jurnal/` | Artikel jurnal SIMKOM dalam format DOCX dan PDF |
@@ -497,13 +497,13 @@ Dataset AI/ML pada folder `dataset/` merupakan dataset sintetis realistis untuk 
 
 ## Catatan Penting
 
-1. Dashboard menggunakan API BMKG untuk data real-time.
+1. Dasbor menggunakan API BMKG untuk data terkini.
 2. Modul AI/ML menggunakan dataset sintetis realistis untuk simulasi analisis historis.
 3. Sistem ini bukan sistem peringatan resmi bencana.
-4. Backend harus dijalankan terlebih dahulu sebelum dashboard dibuka.
+4. Backend harus dijalankan terlebih dahulu sebelum dasbor dibuka.
 5. Folder `node_modules/` tidak disertakan di repository. Jalankan `npm install` untuk menginstal dependensi.
 6. File `.env` tidak disertakan. Gunakan `.env.example` sebagai contoh konfigurasi.
-7. Jika API BMKG tidak merespons, dashboard akan menampilkan error secara transparan dan tidak mengganti data dengan data palsu.
+7. Jika API BMKG tidak merespons, dasbor akan menampilkan pesan kesalahan secara transparan dan tidak mengganti data dengan data palsu.
 
 ---
 
