@@ -169,47 +169,30 @@ HTML | CSS | JavaScript | Leaflet.js | Chart.js
 
 ## Struktur Folder
 
+Pada versi repositori ini, berkas sumber dan data berada di direktori utama (root).
+
 ```text
-GeoSense_AI/
-│
-├── ai_model/
-│   ├── training.py
-│   ├── anomaly_result.json
-│   ├── clustering_result.json
-│   ├── forecast_result.json
-│   └── summary_stats.json
-│
-├── backend/
-│   ├── data/
-│   │   └── sumut-regions.js
-│   ├── .env.example
-│   ├── package.json
-│   ├── package-lock.json
-│   └── server.js
-│
-├── dataset/
-│   ├── raw_data.csv
-│   └── clean_data.csv
-│
-├── frontend/
-│   ├── index.html
-│   ├── script.js
-│   └── style.css
-│
-├── paper/
-│   ├── final_paper.docx
-│   └── final_paper.pdf
-│
-├── jurnal/
-│   ├── Jurnal_GeoSense_AI_SIMKOM_FINAL.docx
-│   └── Jurnal_GeoSense_AI_SIMKOM_FINAL.pdf
-│
-├── presentation/
-│   ├── final_presentation.pptx
-│   └── final_presentation.pdf
-│
-├── .gitignore
-├── GITHUB_UPLOAD_NOTES.md
+GeoSense-AI/
+├── server.js
+├── sumut-regions.js
+├── package.json
+├── package-lock.json
+├── .env.example
+├── index.html
+├── script.js
+├── style.css
+├── raw_data.csv
+├── clean_data.csv
+├── training.py
+├── anomaly_result.json
+├── clustering_result.json
+├── forecast_result.json
+├── summary_stats.json
+├── tests/
+│   └── local-artifacts.test.js
+├── paper.pdf
+├── Jurnal_GeoSense_AI.pdf
+├── GeoSense_AI_Final_Presentation.pptx
 └── README.md
 ```
 
@@ -223,8 +206,8 @@ Dataset AI/ML terdiri dari dua file utama:
 
 | File | Keterangan |
 |---|---|
-| `dataset/raw_data.csv` | Dataset mentah berisi nilai kosong dan karakteristik realistis |
-| `dataset/clean_data.csv` | Dataset hasil pembersihan dan pembentukan variabel |
+| `raw_data.csv` | Dataset mentah berisi nilai kosong dan karakteristik realistis |
+| `clean_data.csv` | Dataset hasil pembersihan dan pembentukan variabel |
 
 Ringkasan dataset:
 
@@ -326,8 +309,7 @@ Pastikan perangkat sudah memiliki:
 ### Pemasangan layanan sisi server
 
 ```bash
-cd backend
-npm install
+npm ci
 ```
 
 ### Pemasangan pustaka Python (opsional)
@@ -343,7 +325,6 @@ pip install pandas numpy scikit-learn scipy
 ### 1. Jalankan layanan sisi server
 
 ```bash
-cd backend
 npm start
 ```
 
@@ -356,7 +337,6 @@ http://localhost:5000
 Mode development:
 
 ```bash
-cd backend
 npm run dev
 ```
 
@@ -367,14 +347,13 @@ Ada dua cara yang bisa digunakan.
 #### Opsi A: Menggunakan Live Server di VS Code
 
 1. Buka folder proyek di VS Code.
-2. Masuk ke folder `frontend/`.
-3. Klik kanan file `index.html`.
-4. Pilih **Open with Live Server**.
+2. Klik kanan file `index.html` di direktori utama.
+3. Pilih **Open with Live Server**.
 
 Alamat bawaan antarmuka
 
 ```text
-http://127.0.0.1:5500/frontend/index.html
+http://127.0.0.1:5500/index.html
 ```
 
 #### Opsi B: Membuka File Langsung
@@ -382,7 +361,7 @@ http://127.0.0.1:5500/frontend/index.html
 Buka file berikut di browser:
 
 ```text
-frontend/index.html
+index.html
 ```
 
 Pastikan backend tetap aktif agar data API dapat dimuat.
@@ -392,15 +371,27 @@ Pastikan backend tetap aktif agar data API dapat dimuat.
 Dari root folder proyek:
 
 ```bash
-python ai_model/training.py
+python training.py
 ```
 
-Output akan memperbarui file:
+Output akan memperbarui `clean_data.csv` dan berkas berikut di direktori utama. Gunakan salinan terpisah jika ingin menjaga hasil yang sudah tercatat:
 
-- `ai_model/anomaly_result.json`
-- `ai_model/clustering_result.json`
-- `ai_model/forecast_result.json`
-- `ai_model/summary_stats.json`
+- `anomaly_result.json`
+- `clustering_result.json`
+- `forecast_result.json`
+- `summary_stats.json`
+
+---
+
+### 4. Tes regresi lokal
+
+Dari direktori utama setelah `npm ci`:
+
+```bash
+npm test
+```
+
+Tes menjalankan server lokal pada port sementara, membaca pemetaan wilayah, CSV, dan hasil model JSON dari root bahkan saat direktori kerja berbeda. Request eksternal diblokir; tes tidak menghubungi BMKG.
 
 ---
 
@@ -477,21 +468,21 @@ http://localhost:5000
 
 ### Dataset AI/ML
 
-Dataset AI/ML pada folder `dataset/` merupakan dataset sintetis realistis untuk kebutuhan akademik, simulasi analisis historis, dan evaluasi model. Dataset ini tidak digunakan sebagai pengganti data resmi BMKG.
+Dataset AI/ML pada direktori utama merupakan dataset sintetis realistis untuk kebutuhan akademik, simulasi analisis historis, dan evaluasi model. Dataset ini tidak digunakan sebagai pengganti data resmi BMKG.
 
 ---
 
 ## Luaran Proyek
 
-| Folder | Isi |
+| Berkas | Isi |
 |---|---|
-| `dataset/` | Data mentah dan data hasil preprocessing |
-| `backend/` | Source code backend dan API |
-| `frontend/` | Source code dasbor interaktif |
-| `ai_model/` | Script training dan output AI/ML |
-| `paper/` | Paper akademik proyek TVI dalam format DOCX dan PDF |
-| `jurnal/` | Artikel jurnal SIMKOM dalam format DOCX dan PDF |
-| `presentation/` | Slide presentasi final dalam format PPTX dan PDF |
+| `raw_data.csv`, `clean_data.csv` | Data mentah dan data hasil preprocessing |
+| `server.js`, `sumut-regions.js` | Source code backend dan API |
+| `index.html`, `script.js`, `style.css` | Source code dasbor interaktif |
+| `training.py`, berkas hasil JSON | Script training dan output AI/ML |
+| `paper.pdf` | Paper akademik proyek TVI |
+| `Jurnal_GeoSense_AI.pdf` | Artikel jurnal SIMKOM |
+| `GeoSense_AI_Final_Presentation.pptx` | Slide presentasi final |
 
 ---
 
@@ -501,7 +492,7 @@ Dataset AI/ML pada folder `dataset/` merupakan dataset sintetis realistis untuk 
 2. Modul AI/ML menggunakan dataset sintetis realistis untuk simulasi analisis historis.
 3. Sistem ini bukan sistem peringatan resmi bencana.
 4. Backend harus dijalankan terlebih dahulu sebelum dasbor dibuka.
-5. Folder `node_modules/` tidak disertakan di repository. Jalankan `npm install` untuk menginstal dependensi.
+5. Folder `node_modules/` tidak disertakan di repository. Jalankan `npm ci` untuk menginstal dependensi.
 6. File `.env` tidak disertakan. Gunakan `.env.example` sebagai contoh konfigurasi.
 7. Jika API BMKG tidak merespons, dasbor akan menampilkan pesan kesalahan secara transparan dan tidak mengganti data dengan data palsu.
 

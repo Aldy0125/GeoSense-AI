@@ -1,19 +1,17 @@
 """
-FILE: ai_model/training.py
+FILE: training.py
 GeoSense AI — AI/ML Training Script
 Menjalankan ulang seluruh pipeline AI/ML dari clean_data.csv
 
 PERBAIKAN dari versi sebelumnya:
 - Path menggunakan os.path.abspath(__file__) sehingga aman dijalankan
-  dari direktori manapun (root proyek, folder ai_model, dll).
+  dari direktori manapun.
 - Pengecekan file dataset sebelum proses dimulai.
 - Output yang lebih informatif dengan progress per tahap.
 
 Cara jalankan (dari direktori mana saja):
     pip install pandas numpy scikit-learn scipy
-    python ai_model/training.py
-    # atau dari dalam folder ai_model/:
-    python training.py
+    python /path/to/GeoSense-AI/training.py
 """
 
 import pandas as pd
@@ -28,10 +26,8 @@ from scipy import stats
 # ── Path Setup (berjalan dari direktori mana saja) ──────────────────
 # __file__ selalu menunjuk ke file training.py ini, bukan ke cwd
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.join(SCRIPT_DIR, '..')
-
-DATASET_DIR = os.path.join(PROJECT_ROOT, 'dataset')
-OUTPUT_DIR  = SCRIPT_DIR  # hasil JSON disimpan di ai_model/
+DATASET_DIR = SCRIPT_DIR
+OUTPUT_DIR  = SCRIPT_DIR
 
 CLEAN_CSV = os.path.join(DATASET_DIR, 'clean_data.csv')
 
@@ -46,7 +42,7 @@ print("=" * 55)
 # ── Validasi file sebelum proses ──────────────────────────────────────
 if not os.path.isfile(CLEAN_CSV):
     print(f"\n[ERROR] File tidak ditemukan: {CLEAN_CSV}")
-    print("  Pastikan folder dataset/ ada dan berisi clean_data.csv.")
+    print("  Pastikan clean_data.csv berada di direktori yang sama dengan training.py.")
     sys.exit(1)
 
 # ── Load data ─────────────────────────────────────────────────────────
@@ -192,7 +188,7 @@ print(f"  Estimasi jumlah gempa: {[f['pred_count'] for f in forecast]}")
 # ══════════════════════════════════════════════════════════
 # SIMPAN SEMUA OUTPUT
 # ══════════════════════════════════════════════════════════
-print("\n[Simpan] Menulis output ke ai_model/...")
+print("\n[Simpan] Menulis output ke direktori proyek...")
 
 # Update clean_data.csv dengan kolom baru dari ML
 df.to_csv(CLEAN_CSV, index=False)
@@ -286,10 +282,10 @@ with open(os.path.join(OUTPUT_DIR, 'summary_stats.json'), 'w') as f:
 print("  ✓ summary_stats.json")
 
 print("\n" + "=" * 55)
-print("  ✓ Training selesai. Semua file tersimpan di ai_model/")
+print("  ✓ Training selesai. Semua file tersimpan di direktori proyek")
 print("=" * 55)
 print("\nLangkah selanjutnya:")
-print("  1. Jalankan backend: cd backend && npm start")
+print("  1. Jalankan backend: npm start dari direktori proyek")
 print("  2. Buka browser: http://localhost:5000")
 print("  3. Cek endpoint: http://localhost:5000/api/anomaly")
 print("  4. Cek endpoint: http://localhost:5000/api/prediction")

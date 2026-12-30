@@ -1,5 +1,5 @@
 /**
- * FILE: backend/server.js
+ * FILE: server.js
  * GeoSense AI — BMKG Realtime Backend v2.0
  *
  * Perbaikan utama dari v1:
@@ -19,7 +19,7 @@
 const express      = require('express');
 const cors         = require('cors');
 const axios        = require('axios');
-const sumutRegions = require('./data/sumut-regions');
+const sumutRegions = require('./sumut-regions');
 
 const app  = express();
 const PORT = process.env.PORT || 5000;
@@ -709,8 +709,8 @@ app.get('/api/cache/flush', (req, res) => {
 const path = require('path');
 const fs   = require('fs');
 
-const DATASET_DIR = path.join(__dirname, '..', 'dataset');
-const AIMODEL_DIR = path.join(__dirname, '..', 'ai_model');
+const DATASET_DIR = __dirname;
+const AIMODEL_DIR = __dirname;
 
 function readJSON(filePath) {
   try {
@@ -863,10 +863,14 @@ app.use((err, req, res, _next) => {
 // ═══════════════════════════════════════════
 // START
 // ═══════════════════════════════════════════
-app.listen(PORT, () => {
-  console.log('╔════════════════════════════════════════╗');
-  console.log('║  GeoSense AI — BMKG Backend v2.0       ║');
-  console.log(`║  http://localhost:${PORT}                ║`);
-  console.log(`║  WIB: ${nowWIB().toLocaleTimeString('id-ID')}                    ║`);
-  console.log('╚════════════════════════════════════════╝');
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log('╔════════════════════════════════════════╗');
+    console.log('║  GeoSense AI — BMKG Backend v2.0       ║');
+    console.log(`║  http://localhost:${PORT}                ║`);
+    console.log(`║  WIB: ${nowWIB().toLocaleTimeString('id-ID')}                    ║`);
+    console.log('╚════════════════════════════════════════╝');
+  });
+}
+
+module.exports = app;
