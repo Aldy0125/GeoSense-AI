@@ -403,6 +403,10 @@ Base URL:
 http://localhost:5000
 ```
 
+Field waktu buatan server seperti `serverTime` dan `fetchedAt` menggunakan ISO 8601 dengan offset WIB eksplisit `+07:00` (contoh: `2026-01-01T07:00:00.000+07:00` mewakili `2026-01-01T00:00:00.000Z`). Klien dapat menggunakan `Date.parse()` tanpa menambah atau mengurangi tujuh jam. Waktu kejadian dan prakiraan asli dari BMKG tetap dipertahankan.
+
+Tes API juga memeriksa timestamp tersebut melalui data lokal dan respons BMKG tiruan, tanpa menghubungi layanan eksternal.
+
 ### Endpoint Umum
 
 | Method | Endpoint | Fungsi |

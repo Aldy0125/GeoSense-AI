@@ -68,9 +68,11 @@ function setCache(key, data) {
 // ═══════════════════════════════════════════
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-/** Waktu WIB saat ini (UTC+7) sebagai Date object */
-function nowWIB() {
-  return new Date(Date.now() + 7 * 3_600_000);
+/** ISO 8601 untuk saat aktual dengan offset WIB (UTC+7), bukan UTC palsu. */
+function nowWibIso() {
+  // Pergeseran hanya untuk memformat jam lokal. Offset eksplisit mengembalikan
+  // instant yang benar saat string dibaca oleh Date.parse atau klien lain.
+  return new Date(Date.now() + 7 * 3_600_000).toISOString().replace(/Z$/, '+07:00');
 }
 
 /** Parse "10 km" -> 10 */
@@ -306,7 +308,7 @@ app.get('/', (req, res) => {
     version    : '2.0.0',
     status     : 'Running',
     description: 'Dashboard Monitoring Bencana Realtime BMKG — Sumatera Utara & Indonesia',
-    serverTime : nowWIB().toISOString(),
+    serverTime : nowWibIso(),
     endpoints  : {
       root            : 'GET /',
       latestEarthquake: 'GET /api/earthquake/latest',
@@ -335,7 +337,7 @@ app.get('/api/earthquake/latest', async (req, res) => {
     const data = transformEarthquakeData(gempa);
     if (!data) return res.status(502).json({ success: false, message: 'Format data gempa tidak valid' });
 
-    res.json({ success: true, source: 'BMKG', type: 'Gempa Terbaru', fetchedAt: nowWIB().toISOString(), data });
+    res.json({ success: true, source: 'BMKG', type: 'Gempa Terbaru', fetchedAt: nowWibIso(), data });
   } catch (err) {
     console.error('[earthquake/latest]', err.message);
     res.status(502).json({ success: false, message: 'Gagal mengambil data gempa terbaru', error: err.message });
@@ -353,7 +355,7 @@ app.get('/api/earthquake/recent', async (req, res) => {
       return res.status(502).json({ success: false, message: 'Data gempa terkini tidak tersedia' });
 
     const earthquakes = list.map(transformEarthquakeData).filter(Boolean);
-    res.json({ success: true, source: 'BMKG', type: 'Gempa Terkini', fetchedAt: nowWIB().toISOString(), total: earthquakes.length, data: earthquakes });
+    res.json({ success: true, source: 'BMKG', type: 'Gempa Terkini', fetchedAt: nowWibIso(), total: earthquakes.length, data: earthquakes });
   } catch (err) {
     console.error('[earthquake/recent]', err.message);
     res.status(502).json({ success: false, message: 'Gagal mengambil data gempa terkini', error: err.message });
@@ -371,7 +373,7 @@ app.get('/api/earthquake/felt', async (req, res) => {
       return res.status(502).json({ success: false, message: 'Data gempa dirasakan tidak tersedia' });
 
     const earthquakes = list.map(transformEarthquakeData).filter(Boolean);
-    res.json({ success: true, source: 'BMKG', type: 'Gempa Dirasakan', fetchedAt: nowWIB().toISOString(), total: earthquakes.length, data: earthquakes });
+    res.json({ success: true, source: 'BMKG', type: 'Gempa Dirasakan', fetchedAt: nowWibIso(), total: earthquakes.length, data: earthquakes });
   } catch (err) {
     console.error('[earthquake/felt]', err.message);
     res.status(502).json({ success: false, message: 'Gagal mengambil data gempa dirasakan', error: err.message });
@@ -411,7 +413,7 @@ app.get('/api/earthquake', async (req, res) => {
       return res.status(502).json({ success: false, message: 'Data gempa tidak tersedia dari BMKG' });
     }
 
-    res.json({ success: true, source: 'BMKG', type: 'Daftar Gempa', fetchedAt: nowWIB().toISOString(), total: earthquakes.length, data: earthquakes });
+    res.json({ success: true, source: 'BMKG', type: 'Daftar Gempa', fetchedAt: nowWibIso(), total: earthquakes.length, data: earthquakes });
   } catch (err) {
     console.error('[earthquake]', err.message);
     res.status(502).json({ success: false, message: 'Gagal mengambil data gempa', error: err.message });
@@ -450,7 +452,7 @@ app.get('/api/disaster/summary', async (req, res) => {
     res.json({
       success  : true,
       source   : 'BMKG',
-      fetchedAt: nowWIB().toISOString(),
+      fetchedAt: nowWibIso(),
       summary  : {
         totalEarthquakes   : earthquakes.length,
         highRiskEarthquakes: highRiskCount,
@@ -498,7 +500,7 @@ app.get('/api/tsunami/status', async (req, res) => {
     res.json({
       success   : true,
       source    : 'BMKG',
-      fetchedAt : nowWIB().toISOString(),
+      fetchedAt : nowWibIso(),
       status    : alerts.length > 0 ? 'WASPADA' : 'AMAN',
       alertCount: alerts.length,
       alerts,
@@ -540,7 +542,7 @@ app.get('/api/weather/region/:adm4', async (req, res) => {
     res.json({
       success  : true,
       source   : 'BMKG',
-      fetchedAt: nowWIB().toISOString(),
+      fetchedAt: nowWibIso(),
       adm4,
       region,
       weather,
@@ -591,12 +593,12 @@ app.get('/api/weather/sumut', async (req, res) => {
       const rawList = raw?.data?.[0]?.cuaca?.flat?.() || [];
 
       if (rawList.length === 0) return {
-        ...region, status: 'Data cuaca tidak tersedia', fetchedAt: nowWIB().toISOString(), weather: null, ai: null,
+        ...region, status: 'Data cuaca tidak tersedia', fetchedAt: nowWibIso(), weather: null, ai: null,
       };
 
       const closest = selectClosestForecast(rawList);
       if (!closest) return {
-        ...region, status: 'Tidak dapat menentukan cuaca saat ini', fetchedAt: nowWIB().toISOString(), weather: null, ai: null,
+        ...region, status: 'Tidak dapat menentukan cuaca saat ini', fetchedAt: nowWibIso(), weather: null, ai: null,
       };
 
       const weather  = parseWeatherEntry(closest);
@@ -609,7 +611,7 @@ app.get('/api/weather/sumut', async (req, res) => {
         latitude         : region.latitude,
         longitude        : region.longitude,
         status           : 'OK',
-        fetchedAt        : nowWIB().toISOString(),
+        fetchedAt        : nowWibIso(),
         weather,
         ai: { ...aiResult, recommendation: getWeatherRec(aiResult.riskLevel) },
       };
@@ -619,7 +621,7 @@ app.get('/api/weather/sumut', async (req, res) => {
         city: region.city, representativeArea: region.representativeArea,
         adm4: region.adm4, latitude: region.latitude, longitude: region.longitude,
         status: 'Gagal fetch dari BMKG', error: err.message,
-        fetchedAt: nowWIB().toISOString(), weather: null, ai: null,
+        fetchedAt: nowWibIso(), weather: null, ai: null,
       };
     }
   });
@@ -640,7 +642,7 @@ app.get('/api/weather/sumut', async (req, res) => {
     success      : true,
     source       : 'BMKG',
     type         : 'Prakiraan Cuaca Sumatera Utara',
-    fetchedAt    : nowWIB().toISOString(),
+    fetchedAt    : nowWibIso(),
     total        : results.length,
     activeRegions: active,
     failedRegions: failed,
@@ -770,14 +772,14 @@ app.get('/api/data/clean', (req, res) => {
 app.get('/api/summary', (req, res) => {
   const summary = readJSON(path.join(AIMODEL_DIR, 'summary_stats.json'));
   if (!summary) return res.status(404).json({ success: false, message: 'summary_stats.json tidak ditemukan' });
-  res.json({ success: true, source: 'BMKG-Synthetic Dataset', fetchedAt: nowWIB().toISOString(), data: summary });
+  res.json({ success: true, source: 'BMKG-Synthetic Dataset', fetchedAt: nowWibIso(), data: summary });
 });
 
 // GET /api/prediction  (forecast moving average)
 app.get('/api/prediction', (req, res) => {
   const forecast = readJSON(path.join(AIMODEL_DIR, 'forecast_result.json'));
   if (!forecast) return res.status(404).json({ success: false, message: 'forecast_result.json tidak ditemukan' });
-  res.json({ success: true, method: forecast.method, fetchedAt: nowWIB().toISOString(), data: forecast });
+  res.json({ success: true, method: forecast.method, fetchedAt: nowWibIso(), data: forecast });
 });
 
 // GET /api/anomaly
@@ -788,7 +790,7 @@ app.get('/api/anomaly', (req, res) => {
   // Ambil juga baris anomali dari clean_data
   const csv = parseCSV(path.join(DATASET_DIR, 'clean_data.csv'));
   const anomalyRows = csv ? csv.rows.filter(r => r.anomaly_combined == 1) : [];
-  res.json({ success: true, method: anomaly.method, fetchedAt: nowWIB().toISOString(),
+  res.json({ success: true, method: anomaly.method, fetchedAt: nowWibIso(),
     summary: { total_anomalies: anomaly.total_anomalies, anomaly_rate_pct: anomaly.anomaly_rate_pct },
     data: anomalyRows.slice(0, 50) });
 });
@@ -804,7 +806,7 @@ app.get('/api/clustering', (req, res) => {
     cluster: r.cluster, cluster_label: r.cluster_label,
     zone: r.zone, risk_score: r.risk_score,
   })) : [];
-  res.json({ success: true, fetchedAt: nowWIB().toISOString(),
+  res.json({ success: true, fetchedAt: nowWibIso(),
     best_k: clustering.selected_k || clustering.best_k,
     selected_k: clustering.selected_k || clustering.best_k,
     best_k_by_silhouette: clustering.best_k_by_silhouette || clustering.best_k,
@@ -834,7 +836,7 @@ app.get('/api/visualization', (req, res) => {
   const depthDist = { shallow: 0, intermediate: 0, deep: 0 };
   csv.rows.forEach(r => { if(r.depth_class) depthDist[r.depth_class] = (depthDist[r.depth_class]||0)+1; });
 
-  res.json({ success: true, fetchedAt: nowWIB().toISOString(),
+  res.json({ success: true, fetchedAt: nowWibIso(),
     monthly_trend  : forecast.monthly_data,
     forecast       : forecast.forecast_periods,
     magnitude_dist : magDist,
@@ -868,7 +870,7 @@ if (require.main === module) {
     console.log('╔════════════════════════════════════════╗');
     console.log('║  GeoSense AI — BMKG Backend v2.0       ║');
     console.log(`║  http://localhost:${PORT}                ║`);
-    console.log(`║  WIB: ${nowWIB().toLocaleTimeString('id-ID')}                    ║`);
+    console.log(`║  WIB: ${new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })}                    ║`);
     console.log('╚════════════════════════════════════════╝');
   });
 }
