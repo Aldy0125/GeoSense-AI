@@ -187,25 +187,46 @@ function mapWeatherCode(code) {
     63: 'Hujan Sedang', 65: 'Hujan Lebat',
     80: 'Hujan Lokal', 95: 'Hujan Petir', 97: 'Hujan Petir',
   };
-  return map[code] || (code !== undefined ? `Cuaca ${code}` : 'Tidak Diketahui');
+  return map[code] || (code != null ? `Cuaca ${code}` : 'Tidak Diketahui');
+}
+
+// Unlike parseFloat(value) || null, this preserves zero and rejects partial
+// numbers, booleans, empty strings and non-finite values.
+function finiteWeatherNumber(value) {
+  if (typeof value === 'string') {
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value.trim())) {
+      return null;
+    }
+    value = Number(value);
+  }
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+function parseVisibility(text) {
+  // Keep the numeric component of the source text (no unit conversion).
+  const match = typeof text === 'string' &&
+    /^(?:[<>]=?\s*)?(\d+(?:\.\d+)?)\s*(?:km|m)?$/i.exec(text.trim());
+  return match ? finiteWeatherNumber(match[1]) : null;
 }
 
 function parseWeatherEntry(entry) {
   if (!entry) return null;
-  const weatherCode = entry.weather;
-  const weatherDesc = entry.weather_desc || mapWeatherCode(weatherCode);
+  const rawCode = finiteWeatherNumber(entry.weather);
+  const weatherCode = Number.isInteger(rawCode) ? rawCode : null;
+  const weatherDesc = typeof entry.weather_desc === 'string' && entry.weather_desc.trim()
+    ? entry.weather_desc.trim() : mapWeatherCode(weatherCode);
 
   return {
     localDatetime    : entry.local_datetime   || null,
-    temperature      : parseFloat(entry.t)    || null,   // °C
-    humidity         : parseFloat(entry.hu)   || null,   // %
+    temperature      : finiteWeatherNumber(entry.t),   // °C
+    humidity         : finiteWeatherNumber(entry.hu),   // %
     weatherCode      : weatherCode            ?? null,
     weatherCondition : weatherDesc,
-    windSpeed        : parseFloat(entry.ws)   || null,   // km/h
+    windSpeed        : finiteWeatherNumber(entry.ws),   // km/h
     windDirection    : entry.wd               || null,
-    windDirectionDeg : parseFloat(entry.wd_deg) || null,
-    visibility       : parseFloat(String(entry.vs_text || '').replace(/[^0-9.]/g, '')) || null,
-    cloudCover       : parseFloat(entry.tcc)  || null,   // %
+    windDirectionDeg : finiteWeatherNumber(entry.wd_deg),
+    visibility       : parseVisibility(entry.vs_text),
+    cloudCover       : finiteWeatherNumber(entry.tcc),   // %
   };
 }
 
@@ -269,10 +290,14 @@ function transformEarthquakeData(gempa) {
 // AI: WEATHER ANALYSIS
 // ═══════════════════════════════════════════
 function classifyWeatherRisk(w) {
-  const t   = Number(w.temperature      ?? 0);
-  const h   = Number(w.humidity         ?? 0);
-  const ws  = Number(w.windSpeed        ?? 0);
+  const t   = w.temperature;
+  const h   = w.humidity;
+  const ws  = w.windSpeed;
   const cond = String(w.weatherCondition ?? '').toLowerCase();
+  if (![t, h, ws].every(Number.isFinite) || !cond ||
+      cond === 'tidak diketahui' || cond === `cuaca ${w.weatherCode}`) {
+    return null;
+  }
 
   let score = 0;
   if (t   >= 33)               score += 15;
@@ -295,7 +320,7 @@ function getWeatherRec(level) {
     Extreme : 'Risiko cuaca EKSTREM. Hindari aktivitas luar ruang dan pantau peringatan BMKG.',
     High    : 'Risiko cuaca TINGGI. Waspadai hujan deras, angin kencang, atau cuaca tidak stabil.',
     Moderate: 'Risiko cuaca SEDANG. Aktivitas luar ruang masih memungkinkan dengan kewaspadaan.',
-    Low     : 'Kondisi cuaca relatif aman untuk aktivitas normal.',
+    Low     : 'Skor simulasi rendah; bukan penilaian keselamatan. Ikuti informasi resmi BMKG.',
   }[level] ?? 'Pantau informasi cuaca BMKG.';
 }
 
@@ -546,7 +571,7 @@ app.get('/api/weather/region/:adm4', async (req, res) => {
       adm4,
       region,
       weather,
-      ai: { ...aiResult, recommendation: getWeatherRec(aiResult.riskLevel) },
+      ai: aiResult ? { ...aiResult, recommendation: getWeatherRec(aiResult.riskLevel) } : null,
     });
   } catch (err) {
     console.error(`[weather/region/${adm4}]`, err.message);
@@ -613,7 +638,7 @@ app.get('/api/weather/sumut', async (req, res) => {
         status           : 'OK',
         fetchedAt        : nowWibIso(),
         weather,
-        ai: { ...aiResult, recommendation: getWeatherRec(aiResult.riskLevel) },
+        ai: aiResult ? { ...aiResult, recommendation: getWeatherRec(aiResult.riskLevel) } : null,
       };
     } catch (err) {
       console.warn(`[Weather] ${region.city} (${region.adm4}): ${err.message}`);

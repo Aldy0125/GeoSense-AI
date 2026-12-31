@@ -438,6 +438,8 @@ Tes API juga memeriksa timestamp tersebut melalui data lokal dan respons BMKG ti
 | GET | `/api/weather/sumut?refresh=1` | Force refresh data cuaca |
 | GET | `/api/weather/region/:adm4` | Mengambil data cuaca berdasarkan kode ADM4 |
 
+Nilai numerik cuaca yang sah, termasuk nol, dipertahankan sebagai angka JSON. Nilai kosong, tidak terbatas, atau bukan angka menjadi `null`. Jika suhu, kelembapan, kecepatan angin, atau kondisi cuaca tidak cukup untuk menghitung skor simulasi, API mengembalikan data prakiraan yang tersedia dengan `ai: null`; tidak ada skor yang dihitung. Hal ini berlaku untuk rute satu wilayah maupun agregat. Skor simulasi bukan penilaian keselamatan atau peringatan resmi BMKG.
+
 ### Endpoint Cache
 
 | Method | Endpoint | Fungsi |
