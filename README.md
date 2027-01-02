@@ -459,6 +459,9 @@ Nilai numerik cuaca yang sah, termasuk nol, dipertahankan sebagai angka JSON. Ni
 | GET | `/api/clustering` | Mengambil hasil clustering |
 | GET | `/api/visualization` | Mengambil data siap visualisasi |
 
+Rute dataset mentah dan bersih menerima `limit` (1–1000, bawaan 100) dan `offset` (bilangan bulat nonnegatif yang aman di JavaScript, bawaan 0). Rute bersih juga menerima filter teks tunggal `zone` (pencarian tanpa membedakan kapital) dan `risk` (pencocokan persis). Filter diterapkan sebelum paginasi; `total` adalah jumlah baris yang cocok. Nilai tidak valid atau parameter berulang menghasilkan HTTP 400; offset setelah akhir data menghasilkan daftar kosong.
+
+
 ---
 
 ## Sumber Data

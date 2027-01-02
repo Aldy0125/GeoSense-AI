@@ -73,3 +73,44 @@ test("all committed model artifacts are readable through the local API", async (
   assert.ok(visual.monthly_trend.length > 0);
   assert.ok(Object.keys(visual.zone_dist).length > 0);
 });
+
+test("dataset pagination validates complete bounded integer parameters", async () => {
+  for (const path of ["/api/data/raw", "/api/data/clean"]) {
+    const defaults = await read(path);
+    assert.equal(defaults.limit, 100);
+    assert.equal(defaults.offset, 0);
+    assert.equal(defaults.data.length, 100);
+
+    for (const query of [
+      "limit=0", "limit=-1", "limit=1001", "limit=2x", "limit=1.5",
+      "limit=", "limit=2&limit=3", "limit[]=2", "offset=-1",
+      "offset=1x", "offset=1.5", "offset=9007199254740992",
+      "offset=", "offset=0&offset=1",
+    ]) {
+      const response = await fetch(baseUrl + path + "?" + query);
+      assert.equal(response.status, 400, path + "?" + query);
+      assert.equal((await response.json()).success, false);
+    }
+    const last = await read(path + "?limit=1000&offset=999");
+    assert.equal(last.data.length, 1);
+    const empty = await read(path + "?limit=2&offset=1000");
+    assert.equal(empty.total, 1000);
+    assert.deepEqual(empty.data, []);
+  }
+});
+
+test("clean dataset filters are scalar strings and apply before pagination", async () => {
+  const path = "/api/data/clean";
+  for (const query of ["zone=Medan&zone=Aceh", "zone[]=Medan", "risk[]=Low", "risk=Low&risk=High"]) {
+    const response = await fetch(baseUrl + path + "?" + query);
+    assert.equal(response.status, 400, query);
+    assert.equal((await response.json()).success, false);
+  }
+  const all = await read(path + "?zone=selat&risk=Moderate&limit=1000");
+  assert.ok(all.total > 1);
+  assert.equal(all.data.length, all.total);
+  assert.ok(all.data.every(row => row.zone.toLowerCase().includes("selat") && row.risk_level === "Moderate"));
+  const page = await read(path + "?zone=selat&risk=Moderate&limit=1&offset=1");
+  assert.equal(page.total, all.total);
+  assert.deepEqual(page.data, all.data.slice(1, 2));
+});

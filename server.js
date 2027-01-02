@@ -768,10 +768,31 @@ function parseCSV(filePath, limit = null) {
   }
 }
 
+function parsePageInteger(value, fallback, min, max) {
+  if (value === undefined) return fallback;
+  if (typeof value !== 'string' || !/^\d+$/.test(value)) return null;
+  const number = Number(value);
+  return Number.isSafeInteger(number) && number >= min && number <= max ? number : null;
+}
+
+function datasetPagination(query) {
+  const limit = parsePageInteger(query.limit, 100, 1, 1000);
+  const offset = parsePageInteger(query.offset, 0, 0, Number.MAX_SAFE_INTEGER);
+  return limit === null || offset === null ? null : { limit, offset };
+}
+
+function invalidDatasetQuery(res) {
+  return res.status(400).json({
+    success: false,
+    message: 'limit harus 1–1000, offset bilangan bulat nonnegatif, dan filter harus berupa satu nilai teks.'
+  });
+}
+
 // GET /api/data/raw
 app.get('/api/data/raw', (req, res) => {
-  const limit  = parseInt(req.query.limit) || 100;
-  const offset = parseInt(req.query.offset) || 0;
+  const pagination = datasetPagination(req.query);
+  if (!pagination) return invalidDatasetQuery(res);
+  const { limit, offset } = pagination;
   const csv    = parseCSV(path.join(DATASET_DIR, 'raw_data.csv'));
   if (!csv) return res.status(404).json({ success: false, message: 'raw_data.csv tidak ditemukan' });
   const paginated = csv.rows.slice(offset, offset + limit);
@@ -780,10 +801,14 @@ app.get('/api/data/raw', (req, res) => {
 
 // GET /api/data/clean
 app.get('/api/data/clean', (req, res) => {
-  const limit  = parseInt(req.query.limit) || 100;
-  const offset = parseInt(req.query.offset) || 0;
-  const zone   = req.query.zone || null;
-  const risk   = req.query.risk || null;
+  const pagination = datasetPagination(req.query);
+  if (!pagination) return invalidDatasetQuery(res);
+  const { limit, offset } = pagination;
+  if (['zone', 'risk'].some(key =>
+    req.query[key] !== undefined && typeof req.query[key] !== 'string'
+  )) return invalidDatasetQuery(res);
+  const zone = req.query.zone || null;
+  const risk = req.query.risk || null;
   const csv    = parseCSV(path.join(DATASET_DIR, 'clean_data.csv'));
   if (!csv) return res.status(404).json({ success: false, message: 'clean_data.csv tidak ditemukan' });
   let rows = csv.rows;
